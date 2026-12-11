@@ -1,0 +1,2799 @@
+a<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>With U – A Little World, Full of Love.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Mali for cute, readable Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for gentle cute sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        cute: ['Mali', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFD6E0',
+                            pinkDark: '#FF9EBB',
+                            pinkDeep: '#FF6B98',
+                            cream: '#FFFDF7',
+                            creamDark: '#FFF5E1',
+                            lavender: '#E2D4F0',
+                            lavenderDark: '#BFA2DB',
+                            blue: '#D0E8F2',
+                            blueDark: '#98C1D9',
+                            mint: '#D4F0E2',
+                            text: '#5A4A5E',
+                            textLight: '#8E7B94'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2.5s infinite',
+                        'pulse-soft': 'pulseSoft 2s infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF7;
+            color: #5A4A5E;
+            font-family: 'Kanit', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD6E0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF9EBB;
+        }
+
+        /* Floating Hearts Background Effect */
+        .bg-pattern {
+            background-image: radial-gradient(#FFD6E0 1.5px, transparent 1.5px), radial-gradient(#E2D4F0 1.5px, #FFFDF7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 8px 24px rgba(255, 158, 187, 0.15);
+        }
+
+        .btn-kawaii {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-kawaii:active {
+            transform: scale(0.94);
+        }
+
+        /* Floating Particle Animation */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+        }
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 1.2s ease-out forwards;
+            z-index: 50;
+        }
+
+        /* Fusion Animation */
+        @keyframes fusionSpin {
+            0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+            50% { transform: scale(0.2) rotate(360deg); filter: brightness(2) drop-shadow(0 0 20px #FF6B98); }
+            100% { transform: scale(1.2) rotate(720deg); filter: brightness(1); }
+        }
+        .fusion-anim {
+            animation: fusionSpin 2.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex flex-col items-center justify-center selection:bg-pastel-pink selection:text-pastel-text">
+
+    <!-- Main App Container (Mobile-first centered container with desktop elegance) -->
+    <div id="app" class="w-full max-w-md md:max-w-2xl lg:max-w-4xl min-h-screen md:min-h-[85vh] md:my-6 bg-pastel-cream/90 md:rounded-[2.5rem] shadow-2xl border-4 border-white relative flex flex-col overflow-hidden">
+        
+        <!-- Top Header (Shown when logged in) -->
+        <header id="top-header" class="hidden px-5 pt-4 pb-3 bg-white/80 backdrop-blur-md border-b-2 border-pastel-pink/40 flex items-center justify-between sticky top-0 z-30">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('home')">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pastel-pinkDark to-pastel-lavenderDark flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-heart text-lg animate-pulse-soft"></i>
+                </div>
+                <div>
+                    <h1 class="font-cute font-bold text-lg text-pastel-pinkDeep leading-none">With U</h1>
+                    <span class="text-[11px] text-pastel-textLight">A Little World, Full of Love</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Sound Toggle -->
+                <button onclick="toggleSound()" id="sound-btn" class="w-9 h-9 rounded-full bg-pastel-creamDark text-pastel-textLight flex items-center justify-center hover:bg-pastel-pink/50 transition" title="เปิด/ปิดเสียง">
+                    <i class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+
+                <!-- Notifications -->
+                <button onclick="openNotifications()" class="relative w-9 h-9 rounded-full bg-pastel-creamDark text-pastel-text flex items-center justify-center hover:bg-pastel-pink/50 transition">
+                    <i class="fa-solid fa-bell text-sm"></i>
+                    <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-pastel-pinkDeep text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Diamond Wallet Pill -->
+                <button onclick="navigate('wallet')" class="btn-kawaii flex items-center gap-1.5 bg-gradient-to-r from-pastel-blue to-pastel-lavender px-3 py-1.5 rounded-full border-2 border-white shadow-sm">
+                    <i class="fa-solid fa-gem text-sky-500 text-sm animate-pulse"></i>
+                    <span id="header-diamonds" class="font-bold text-sm text-pastel-text">0</span>
+                    <span class="w-4 h-4 rounded-full bg-white/80 text-sky-500 text-xs flex items-center justify-center font-bold">+</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic View Content Area -->
+        <main id="main-content" class="flex-1 overflow-y-auto pb-24 px-4 md:px-8 pt-4 relative">
+            <!-- Views will be injected here via JS -->
+        </main>
+
+        <!-- Bottom Navigation Bar (Mobile-first, shown when logged in) -->
+        <nav id="bottom-nav" class="hidden fixed md:absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t-2 border-pastel-pink/50 px-2 py-2 flex justify-around items-center z-30 rounded-t-3xl md:rounded-b-[2.2rem] shadow-[0_-4px_20px_rgba(255,158,187,0.15)]">
+            <button onclick="navigate('home')" data-nav="home" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl transition text-pastel-textLight">
+                <i class="fa-solid fa-house text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">หน้าหลัก</span>
+            </button>
+            <button onclick="navigate('mypet')" data-nav="mypet" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl transition text-pastel-textLight">
+                <i class="fa-solid fa-paw text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">สัตว์เลี้ยง</span>
+            </button>
+            <button onclick="navigate('shop')" data-nav="shop" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl transition text-pastel-textLight">
+                <i class="fa-solid fa-store text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">ร้านค้า</span>
+            </button>
+            <button onclick="navigate('couple')" data-nav="couple" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl transition text-pastel-textLight">
+                <i class="fa-solid fa-heart text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">คู่รัก</span>
+            </button>
+            <button onclick="navigate('profile')" data-nav="profile" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl transition text-pastel-textLight">
+                <i class="fa-solid fa-user text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">โปรไฟล์</span>
+            </button>
+        </nav>
+
+        <!-- Custom Toast Notification -->
+        <div id="toast-container" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-sm"></div>
+
+        <!-- Custom Modal Overlay -->
+        <div id="modal-overlay" class="hidden fixed inset-0 bg-pastel-text/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div id="modal-box" class="bg-white rounded-3xl p-6 w-full max-w-sm border-4 border-pastel-pink shadow-2xl transform transition-all">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic & Relational State Engine -->
+    <script>
+        /**
+         * ============================================================================
+         * 1. RELATIONAL DATABASE SCHEMA & IN-MEMORY STATE (Ready for Backend/Supabase)
+         * ============================================================================
+         * Models: Users, Pets, PetAppearances, PetSpecies, Couples, PetFusions,
+         * Wallets, DiamondTransactions, Items, ShopItems, UserInventory,
+         * Missions, UserMissions, PetActivities, Notifications
+         */
+
+        const DB_KEY = 'with_u_app_db_v1';
+
+        // Master Reference Tables (Static Seed Data)
+        const MASTER_DATA = {
+            petSpecies: [
+                { id: 'sp_cat', name: 'น้องเหมียวโมจิ', baseType: 'cat', desc: 'ขี้อ้อน ชอบนอนขดตัวและกินปลาทู' },
+                { id: 'sp_bunny', name: 'กระต่ายปุยเมฆ', baseType: 'bunny', desc: 'นุ่มนิ่ม หูยาว ชอบกระโดดดึ๋งดั๋ง' },
+                { id: 'sp_bear', name: 'หมีน้อยน้ำผึ้ง', baseType: 'bear', desc: 'อบอุ่น ใจดี กอดอุ่นที่สุดในโลก' },
+                { id: 'sp_fox', name: 'จิ้งจอกดาวตก', baseType: 'fox', desc: 'ฉลาด แสนซน หางฟูฟ่องเป็นประกาย' }
+            ],
+            colors: [
+                { id: 'col_pink', name: 'ชมพูซากุระ', hex: '#FFB7C5', stroke: '#E08E9E' },
+                { id: 'col_cream', name: 'ครีมวานิลลา', hex: '#FFF2CC', stroke: '#D9C382' },
+                { id: 'col_lavender', name: 'ม่วงลาเวนเดอร์', hex: '#D8B4F8', stroke: '#A87ED1' },
+                { id: 'col_blue', name: 'ฟ้าพาสเทล', hex: '#BAE1FF', stroke: '#7EB3DE' },
+                { id: 'col_mint', name: 'เขียวมิ้นท์', hex: '#BAFFC9', stroke: '#7ED491' },
+                { id: 'col_choco', name: 'โกโก้นม', hex: '#D7B49E', stroke: '#A67F68' }
+            ],
+            eyeColors: [
+                { id: 'eye_dark', name: 'น้ำตาลเข้ม', hex: '#4A3B47' },
+                { id: 'eye_blue', name: 'ฟ้าคราม', hex: '#3B82F6' },
+                { id: 'eye_pink', name: 'ชมพูทับทิม', hex: '#EC4899' },
+                { id: 'eye_gold', name: 'เหลืองอำพัน', hex: '#F59E0B' }
+            ],
+            shapes: [
+                { id: 'round', name: 'กลมปุ๊กปิ๊ก' },
+                { id: 'chubby', name: 'อ้วนตุ้ยนุ้ย' },
+                { id: 'fluffy', name: 'ฟูฟ่องนุ่มนิ่ม' }
+            ],
+            eyeStyles: [
+                { id: 'sparkle', name: 'ตาแป๋วเป็นประกาย' },
+                { id: 'happy', name: 'ตายิ้มสระอิ' },
+                { id: 'sleepy', name: 'ตาง่วงนอน' }
+            ],
+            earStyles: [
+                { id: 'cat', name: 'หูแมวแหลม' },
+                { id: 'bunny', name: 'หูกระต่ายยาว' },
+                { id: 'bear', name: 'หูหมีกลม' },
+                { id: 'floppy', name: 'หูตกน่ารัก' }
+            ],
+            tailStyles: [
+                { id: 'curly', name: 'หางม้วน' },
+                { id: 'puff', name: 'หางปอมปอม' },
+                { id: 'fluffy', name: 'หางพวงใหญ่' }
+            ],
+            patterns: [
+                { id: 'none', name: 'ไม่มีลวดลาย' },
+                { id: 'blush', name: 'แก้มชมพูระเรื่อ' },
+                { id: 'heart', name: 'แต้มหัวใจหน้าผาก' },
+                { id: 'stripes', name: 'ลายขีดน่ารัก' }
+            ],
+            // Items & ShopItems combined for clean relational lookup
+            items: [
+                { id: 'item_crown', name: 'มงกุฎเจ้าหญิง', category: 'hat', price: 120, limited: false, desc: 'มงกุฎทองคำประดับเพชรสีชมพู', icon: '👑' },
+                { id: 'item_ribbon', name: 'โบว์ซากุระ', category: 'hat', price: 60, limited: false, desc: 'โบว์ผ้าไหมสีชมพูหวานแหวว', icon: '🎀' },
+                { id: 'item_beret', name: 'หมวกเบเร่ต์ศิลปิน', category: 'hat', price: 85, limited: false, desc: 'หมวกเบเร่ต์สีครีมอบอุ่น', icon: '🎨' },
+                { id: 'item_scarf', name: 'ผ้าพันคอไหมพรม', category: 'clothes', price: 90, limited: false, desc: 'ถักด้วยความรัก อุ่นสบาย', icon: '🧣' },
+                { id: 'item_cape', name: 'ผ้าคลุมจอมเวทย์น้อย', category: 'clothes', price: 150, limited: true, desc: 'Limited! ผ้าคลุมดวงดาวระยิบระยับ', icon: '✨' },
+                { id: 'item_glasses', name: 'แว่นตากลมสุดคิวท์', category: 'accessory', price: 70, limited: false, desc: 'เพิ่มความฉลาดและความน่ารัก 200%', icon: '👓' },
+                { id: 'item_bell', name: 'กระดิ่งทองคำ', category: 'accessory', price: 50, limited: false, desc: 'กรุ๊งกริ๊งทุกครั้งที่ขยับตัว', icon: '🔔' },
+                { id: 'item_wings', name: 'ปีกนางฟ้าตัวน้อย', category: 'special', price: 250, limited: true, desc: 'Limited! ปีกสีขาวบริสุทธิ์บินได้', icon: '🪽' },
+                { id: 'item_cushion', name: 'เบาะนอนเมฆนุ่ม', category: 'decor', price: 110, limited: false, desc: 'เบาะนอนรูปก้อนเมฆแสนสบาย', icon: '☁️' },
+                { id: 'item_potion', name: 'น้ำยาเร่งโตทันใจ', category: 'special', price: 100, limited: false, desc: 'เพิ่ม EXP +50 ทันทีที่ใช้งาน', icon: '🧪' }
+            ],
+            missions: [
+                { id: 'm_feed3', title: 'เชฟมือทอง', desc: 'ให้อาหารสัตว์เลี้ยงครบ 3 ครั้ง', target: 3, type: 'feed', rewardDiamonds: 50, rewardItemId: null },
+                { id: 'm_play2', title: 'เพื่อนเล่นแสนดี', desc: 'เล่นกับสัตว์เลี้ยง 2 ครั้ง', target: 2, type: 'play', rewardDiamonds: 40, rewardItemId: null },
+                { id: 'm_bath1', title: 'ตัวหอมฟุ้ง', desc: 'อาบน้ำให้สัตว์เลี้ยง 1 ครั้ง', target: 1, type: 'bath', rewardDiamonds: 30, rewardItemId: null },
+                { id: 'm_shop1', title: 'นักช้อปมือใหม่', desc: 'ซื้อไอเทมชิ้นแรกจากร้านค้า', target: 1, type: 'shop', rewardDiamonds: 60, rewardItemId: 'item_ribbon' },
+                { id: 'm_couple1', title: 'พลังแห่งรัก', desc: 'ทำกิจกรรมคู่รักร่วมกัน 1 ครั้ง', target: 1, type: 'couple', rewardDiamonds: 100, rewardItemId: null },
+                { id: 'm_fusion1', title: 'ปาฏิหาริย์แห่งรัก', desc: 'ผสมสัตว์เลี้ยงกับคู่รักครั้งแรก', target: 1, type: 'fusion', rewardDiamonds: 200, rewardItemId: 'item_crown' }
+            ]
+        };
+
+        // Initial State Structure (Normalized Tables)
+        let db = {
+            currentUserId: null,
+            soundEnabled: true,
+            users: [], // { id, email, password, displayName, avatar, bio, inviteCode, createdAt }
+            wallets: [], // { id, userId, balance }
+            diamondTransactions: [], // { id, walletId, amount, type: 'earn'|'spend', reason, createdAt }
+            pets: [], // { id, ownerId, secondaryOwnerId, speciesId, name, level, exp, happiness, hunger, energy, isFusion, parent1Id, parent2Id, createdAt }
+            petAppearances: [], // { id, petId, shape, bodyColor, eyeStyle, eyeColor, earStyle, tailStyle, pattern, equippedHat, equippedClothes, equippedAccessory, equippedDecor }
+            userInventory: [], // { id, userId, itemId, quantity, acquiredAt }
+            couples: [], // { id, user1Id, user2Id, status: 'active', loveScore, anniversaryDate, createdAt }
+            petFusions: [], // { id, coupleId, parent1PetId, parent2PetId, childPetId, user1Confirmed, user2Confirmed, createdAt }
+            userMissions: [], // { id, userId, missionId, progress, completed, claimed }
+            petActivities: [], // { id, petId, userId, actionType, note, createdAt }
+            notifications: [] // { id, userId, title, message, read, createdAt }
+        };
+
+        // Current UI Route State
+        let currentRoute = 'welcome';
+        let activePetId = null;
+        let creationDraft = {
+            speciesId: 'sp_cat',
+            name: '',
+            shape: 'round',
+            bodyColor: '#FFB7C5',
+            eyeStyle: 'sparkle',
+            eyeColor: '#4A3B47',
+            earStyle: 'cat',
+            tailStyle: 'curly',
+            pattern: 'blush'
+        };
+        let fusionState = {
+            pet1Id: null,
+            pet2Id: null,
+            childName: '',
+            user1Ready: false,
+            user2Ready: false,
+            isAnimating: false
+        };
+
+        /**
+         * ============================================================================
+         * 2. DATABASE PERSISTENCE & SEEDING (Simulating Supabase/Relational DB)
+         * ============================================================================
+         */
+        function loadDB() {
+            const saved = localStorage.getItem(DB_KEY);
+            if (saved) {
+                try {
+                    db = JSON.parse(saved);
+                } catch (e) {
+                    console.error('Failed to parse DB, resetting...', e);
+                    seedDemoData();
+                }
+            } else {
+                seedDemoData();
+            }
+        }
+
+        function saveDB() {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+            updateHeaderUI();
+        }
+
+        // Seed realistic demo accounts (User + Partner) so users can test Couple Mode & Fusion immediately!
+        function seedDemoData() {
+            const demoUser1Id = 'usr_demo_1';
+            const demoUser2Id = 'usr_demo_2';
+
+            db.users = [
+                {
+                    id: demoUser1Id,
+                    email: 'mimi@withu.app',
+                    password: '123',
+                    displayName: 'มิมิ (Mimi)',
+                    avatar: '🐰',
+                    bio: 'รักน้องเหมียวและชอบของหวานที่สุดเลย 💕',
+                    inviteCode: 'LOVE-8899',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: demoUser2Id,
+                    email: 'toto@withu.app',
+                    password: '123',
+                    displayName: 'โตโต้ (Toto)',
+                    avatar: '🐻',
+                    bio: 'พร้อมดูแลเธอและเจ้าตัวเล็กเสมอ 🧸',
+                    inviteCode: 'CUTE-2026',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            db.wallets = [
+                { id: 'wal_1', userId: demoUser1Id, balance: 350 },
+                { id: 'wal_2', userId: demoUser2Id, balance: 300 }
+            ];
+
+            db.diamondTransactions = [
+                { id: 'tx_1', walletId: 'wal_1', amount: 350, type: 'earn', reason: 'โบนัสต้อนรับสมาชิกใหม่ With U', createdAt: new Date().toISOString() },
+                { id: 'tx_2', walletId: 'wal_2', amount: 300, type: 'earn', reason: 'โบนัสต้อนรับสมาชิกใหม่ With U', createdAt: new Date().toISOString() }
+            ];
+
+            db.pets = [
+                {
+                    id: 'pet_1',
+                    ownerId: demoUser1Id,
+                    secondaryOwnerId: null,
+                    speciesId: 'sp_cat',
+                    name: 'โมจิ (Mochi)',
+                    level: 3,
+                    exp: 40,
+                    happiness: 85,
+                    hunger: 75,
+                    energy: 90,
+                    isFusion: false,
+                    parent1Id: null,
+                    parent2Id: null,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'pet_2',
+                    ownerId: demoUser2Id,
+                    secondaryOwnerId: null,
+                    speciesId: 'sp_bear',
+                    name: 'บราวนี่ (Brownie)',
+                    level: 3,
+                    exp: 60,
+                    happiness: 90,
+                    hunger: 80,
+                    energy: 85,
+                    isFusion: false,
+                    parent1Id: null,
+                    parent2Id: null,
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            db.petAppearances = [
+                {
+                    id: 'app_1',
+                    petId: 'pet_1',
+                    shape: 'round',
+                    bodyColor: '#FFB7C5',
+                    eyeStyle: 'sparkle',
+                    eyeColor: '#4A3B47',
+                    earStyle: 'cat',
+                    tailStyle: 'curly',
+                    pattern: 'blush',
+                    equippedHat: 'item_ribbon',
+                    equippedClothes: null,
+                    equippedAccessory: null,
+                    equippedDecor: null
+                },
+                {
+                    id: 'app_2',
+                    petId: 'pet_2',
+                    shape: 'chubby',
+                    bodyColor: '#D7B49E',
+                    eyeStyle: 'happy',
+                    eyeColor: '#4A3B47',
+                    earStyle: 'bear',
+                    tailStyle: 'puff',
+                    pattern: 'heart',
+                    equippedHat: null,
+                    equippedClothes: 'item_scarf',
+                    equippedAccessory: null,
+                    equippedDecor: null
+                }
+            ];
+
+            db.userInventory = [
+                { id: 'inv_1', userId: demoUser1Id, itemId: 'item_ribbon', quantity: 1, acquiredAt: new Date().toISOString() },
+                { id: 'inv_2', userId: demoUser2Id, itemId: 'item_scarf', quantity: 1, acquiredAt: new Date().toISOString() }
+            ];
+
+            db.couples = [];
+            db.petFusions = [];
+            db.userMissions = [];
+            db.petActivities = [
+                { id: 'act_1', petId: 'pet_1', userId: demoUser1Id, actionType: 'feed', note: 'ป้อนขนมดังโงะแสนอร่อย', createdAt: new Date().toISOString() }
+            ];
+            db.notifications = [
+                { id: 'not_1', userId: demoUser1Id, title: 'ยินดีต้อนรับสู่ With U! 🌸', message: 'เริ่มดูแลน้องโมจิ หรือชวนคนรักมาเชื่อมต่อกันได้เลย!', read: false, createdAt: new Date().toISOString() }
+            ];
+
+            // Initialize missions for demo users
+            [demoUser1Id, demoUser2Id].forEach(uid => ensureUserMissions(uid));
+            saveDB();
+        }
+
+        function ensureUserMissions(userId) {
+            MASTER_DATA.missions.forEach(m => {
+                const exists = db.userMissions.find(um => um.userId === userId && um.missionId === m.id);
+                if (!exists) {
+                    db.userMissions.push({
+                        id: 'um_' + Math.random().toString(36).substr(2, 9),
+                        userId,
+                        missionId: m.id,
+                        progress: 0,
+                        completed: false,
+                        claimed: false
+                    });
+                }
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 3. SOUND EFFECTS & VISUAL FEEDBACK (Tone.js + Particles)
+         * ============================================================================
+         */
+        let synth = null;
+        function playCuteSound(type = 'pop') {
+            if (!db.soundEnabled) return;
+            try {
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.02, decay: 0.1, sustain: 0.1, release: 0.4 }
+                    }).toDestination();
+                    synth.volume.value = -10;
+                }
+                if (Tone.context.state !== 'running') Tone.start();
+
+                if (type === 'pop') synth.triggerAttackRelease('C6', '16n');
+                else if (type === 'heart') synth.triggerAttackRelease(['E5', 'G5', 'C6'], '8n');
+                else if (type === 'coin') synth.triggerAttackRelease(['B5', 'E6'], '16n');
+                else if (type === 'levelup') synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '4n');
+            } catch (e) {
+                // Ignore audio context autoplay errors
+            }
+        }
+
+        function toggleSound() {
+            db.soundEnabled = !db.soundEnabled;
+            saveDB();
+            const btn = document.getElementById('sound-btn');
+            if (btn) {
+                btn.innerHTML = db.soundEnabled 
+                    ? '<i class="fa-solid fa-volume-high text-sm text-pastel-pinkDeep"></i>' 
+                    : '<i class="fa-solid fa-volume-xmark text-sm text-gray-400"></i>';
+            }
+            if (db.soundEnabled) playCuteSound('pop');
+        }
+
+        function spawnParticles(emoji, x, y, count = 5) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle text-2xl select-none';
+                el.innerText = emoji;
+                const offsetX = (Math.random() - 0.5) * 100;
+                const offsetY = (Math.random() - 0.5) * 40;
+                el.style.left = `${x + offsetX}px`;
+                el.style.top = `${y + offsetY}px`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error' 
+                ? 'bg-red-100 border-red-300 text-red-700' 
+                : type === 'diamond' 
+                    ? 'bg-sky-100 border-sky-300 text-sky-800'
+                    : 'bg-white border-pastel-pink text-pastel-text';
+            
+            const icon = type === 'error' ? '⚠️' : type === 'diamond' ? '💎' : '💖';
+            toast.className = `${colors} border-2 px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium transform transition-all duration-300 translate-y-[-10px] opacity-0`;
+            toast.innerHTML = `<span class="text-lg">${icon}</span><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-[-10px]', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function showModal(htmlContent) {
+            const overlay = document.getElementById('modal-overlay');
+            const box = document.getElementById('modal-box');
+            box.innerHTML = htmlContent;
+            overlay.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * 4. CORE BUSINESS LOGIC (Wallet, Pets, Missions, Couple, Fusion)
+         * ============================================================================
+         */
+        function getCurrentUser() {
+            return db.users.find(u => u.id === db.currentUserId) || null;
+        }
+
+        function getUserWallet(userId) {
+            let wallet = db.wallets.find(w => w.userId === userId);
+            if (!wallet) {
+                wallet = { id: 'wal_' + Date.now(), userId, balance: 0 };
+                db.wallets.push(wallet);
+            }
+            return wallet;
+        }
+
+        // Strict Diamond Transaction Engine (Prevents negative or invalid balances)
+        function processDiamondTransaction(userId, amount, type, reason) {
+            const numAmount = Math.floor(Number(amount));
+            if (isNaN(numAmount) || numAmount <= 0) return false;
+
+            const wallet = getUserWallet(userId);
+            if (type === 'spend') {
+                if (wallet.balance < numAmount) {
+                    showToast('เพชรของคุณไม่เพียงพอ! ลองทำภารกิจเพื่อรับเพชรเพิ่มนะ 💎', 'error');
+                    return false;
+                }
+                wallet.balance -= numAmount;
+            } else if (type === 'earn') {
+                wallet.balance += numAmount;
+            } else {
+                return false;
+            }
+
+            db.diamondTransactions.unshift({
+                id: 'tx_' + Date.now() + Math.random().toString(36).substr(2, 4),
+                walletId: wallet.id,
+                amount: numAmount,
+                type,
+                reason,
+                createdAt: new Date().toISOString()
+            });
+
+            saveDB();
+            return true;
+        }
+
+        function getUserPets(userId) {
+            return db.pets.filter(p => p.ownerId === userId || p.secondaryOwnerId === userId);
+        }
+
+        function getPetAppearance(petId) {
+            return db.petAppearances.find(a => a.petId === petId);
+        }
+
+        function getCoupleInfo(userId) {
+            return db.couples.find(c => (c.user1Id === userId || c.user2Id === userId) && c.status === 'active') || null;
+        }
+
+        function getPartnerUser(userId) {
+            const couple = getCoupleInfo(userId);
+            if (!couple) return null;
+            const partnerId = couple.user1Id === userId ? couple.user2Id : couple.user1Id;
+            return db.users.find(u => u.id === partnerId) || null;
+        }
+
+        function updateMissionProgress(userId, type, increment = 1) {
+            ensureUserMissions(userId);
+            let newlyCompleted = false;
+            db.userMissions.forEach(um => {
+                if (um.userId === userId && !um.completed) {
+                    const mDef = MASTER_DATA.missions.find(m => m.id === um.missionId);
+                    if (mDef && mDef.type === type) {
+                        um.progress = Math.min(mDef.target, um.progress + increment);
+                        if (um.progress >= mDef.target) {
+                            um.completed = true;
+                            newlyCompleted = true;
+                            addNotification(userId, 'ภารกิจสำเร็จ! 🎉', `คุณทำภารกิจ "${mDef.title}" สำเร็จแล้ว กดรับรางวัลได้เลย!`);
+                        }
+                    }
+                }
+            });
+            if (newlyCompleted) {
+                showToast('มีภารกิจสำเร็จแล้ว! อย่าลืมไปรับเพชรนะ 🎁', 'diamond');
+            }
+            saveDB();
+        }
+
+        function addNotification(userId, title, message) {
+            db.notifications.unshift({
+                id: 'not_' + Date.now(),
+                userId,
+                title,
+                message,
+                read: false,
+                createdAt: new Date().toISOString()
+            });
+            saveDB();
+        }
+
+        /**
+         * ============================================================================
+         * 5. DYNAMIC SVG PET RENDERER (Kawaii Vector Engine)
+         * ============================================================================
+         */
+        function renderPetSVG(appearance, size = 180, isAnimated = true) {
+            if (!appearance) return '';
+            const colorObj = MASTER_DATA.colors.find(c => c.hex === appearance.bodyColor) || MASTER_DATA.colors[0];
+            const strokeColor = colorObj.stroke;
+            const animClass = isAnimated ? 'animate-float' : '';
+
+            // Body Shape Coordinates
+            let bodyPath = '';
+            if (appearance.shape === 'chubby') {
+                bodyPath = `<ellipse cx="100" cy="122" rx="68" ry="54" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>`;
+            } else if (appearance.shape === 'fluffy') {
+                bodyPath = `
+                    <circle cx="60" cy="110" r="30" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <circle cx="140" cy="110" r="30" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <circle cx="75" cy="145" r="28" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <circle cx="125" cy="145" r="28" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <ellipse cx="100" cy="120" rx="60" ry="52" fill="${appearance.bodyColor}"/>
+                `;
+            } else {
+                // round
+                bodyPath = `<ellipse cx="100" cy="120" rx="58" ry="52" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>`;
+            }
+
+            // Ears
+            let earsSVG = '';
+            if (appearance.earStyle === 'cat') {
+                earsSVG = `
+                    <path d="M52 85 L42 40 L82 68 Z" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M55 78 L49 50 L74 68 Z" fill="#FF9EBB"/>
+                    <path d="M148 85 L158 40 L118 68 Z" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M145 78 L151 50 L126 68 Z" fill="#FF9EBB"/>
+                `;
+            } else if (appearance.earStyle === 'bunny') {
+                earsSVG = `
+                    <ellipse cx="72" cy="48" rx="14" ry="36" transform="rotate(-12 72 48)" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <ellipse cx="72" cy="48" rx="7" ry="24" transform="rotate(-12 72 48)" fill="#FF9EBB"/>
+                    <ellipse cx="128" cy="48" rx="14" ry="36" transform="rotate(12 128 48)" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <ellipse cx="128" cy="48" rx="7" ry="24" transform="rotate(12 128 48)" fill="#FF9EBB"/>
+                `;
+            } else if (appearance.earStyle === 'bear') {
+                earsSVG = `
+                    <circle cx="56" cy="74" r="18" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <circle cx="56" cy="74" r="9" fill="#FF9EBB"/>
+                    <circle cx="144" cy="74" r="18" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <circle cx="144" cy="74" r="9" fill="#FF9EBB"/>
+                `;
+            } else {
+                // floppy
+                earsSVG = `
+                    <ellipse cx="45" cy="105" rx="14" ry="30" transform="rotate(25 45 105)" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <ellipse cx="155" cy="105" rx="14" ry="30" transform="rotate(-25 155 105)" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+                `;
+            }
+
+            // Tail
+            let tailSVG = '';
+            if (appearance.tailStyle === 'curly') {
+                tailSVG = `<path d="M150 140 Q180 120 172 100 Q165 88 156 98" fill="none" stroke="${strokeColor}" stroke-width="8" stroke-linecap="round"/>`;
+            } else if (appearance.tailStyle === 'puff') {
+                tailSVG = `<circle cx="160" cy="142" r="15" fill="#FFFFFF" stroke="${strokeColor}" stroke-width="3"/>`;
+            } else {
+                tailSVG = `<ellipse cx="164" cy="130" rx="22" ry="14" transform="rotate(-30 164 130)" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="4"/>`;
+            }
+
+            // Eyes
+            let eyesSVG = '';
+            if (appearance.eyeStyle === 'sparkle') {
+                eyesSVG = `
+                    <circle cx="78" cy="112" r="8" fill="${appearance.eyeColor}"/>
+                    <circle cx="75" cy="109" r="3" fill="#FFFFFF"/>
+                    <circle cx="81" cy="115" r="1.5" fill="#FFFFFF"/>
+                    <circle cx="122" cy="112" r="8" fill="${appearance.eyeColor}"/>
+                    <circle cx="119" cy="109" r="3" fill="#FFFFFF"/>
+                    <circle cx="125" cy="115" r="1.5" fill="#FFFFFF"/>
+                `;
+            } else if (appearance.eyeStyle === 'happy') {
+                eyesSVG = `
+                    <path d="M70 114 Q78 104 86 114" fill="none" stroke="${appearance.eyeColor}" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M114 114 Q122 104 130 114" fill="none" stroke="${appearance.eyeColor}" stroke-width="4" stroke-linecap="round"/>
+                `;
+            } else {
+                eyesSVG = `
+                    <path d="M70 112 L86 112" stroke="${appearance.eyeColor}" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M114 112 L130 112" stroke="${appearance.eyeColor}" stroke-width="4" stroke-linecap="round"/>
+                `;
+            }
+
+            // Patterns
+            let patternSVG = '';
+            if (appearance.pattern === 'blush') {
+                patternSVG = `
+                    <ellipse cx="64" cy="124" rx="9" ry="5" fill="#FF8FAB" opacity="0.6"/>
+                    <ellipse cx="136" cy="124" rx="9" ry="5" fill="#FF8FAB" opacity="0.6"/>
+                `;
+            } else if (appearance.pattern === 'heart') {
+                patternSVG = `
+                    <path d="M100 88 C97 84 92 86 92 90 C92 94 100 98 100 98 C100 98 108 94 108 90 C108 86 103 84 100 88 Z" fill="#FF6B98"/>
+                `;
+            } else if (appearance.pattern === 'stripes') {
+                patternSVG = `
+                    <path d="M92 72 L92 82 M100 70 L100 84 M108 72 L108 82" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round"/>
+                `;
+            }
+
+            // Equipped Items Overlay
+            let hatSVG = '';
+            if (appearance.equippedHat === 'item_crown') {
+                hatSVG = `<path d="M82 68 L86 50 L94 60 L100 46 L106 60 L114 50 L118 68 Z" fill="#FFD700" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>`;
+            } else if (appearance.equippedHat === 'item_ribbon') {
+                hatSVG = `
+                    <path d="M100 68 L84 58 L84 76 Z M100 68 L116 58 L116 76 Z" fill="#FF6B98" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="100" cy="67" r="5" fill="#FFD6E0"/>
+                `;
+            } else if (appearance.equippedHat === 'item_beret') {
+                hatSVG = `<ellipse cx="105" cy="64" rx="26" ry="11" transform="rotate(8 105 64)" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>`;
+            }
+
+            let clothesSVG = '';
+            if (appearance.equippedClothes === 'item_scarf') {
+                clothesSVG = `
+                    <path d="M58 144 Q100 160 142 144 L138 156 Q100 172 62 156 Z" fill="#FF6B98" stroke="#FFFFFF" stroke-width="2"/>
+                    <rect x="112" y="150" width="12" height="22" rx="4" fill="#FF6B98" stroke="#FFFFFF" stroke-width="2"/>
+                `;
+            } else if (appearance.equippedClothes === 'item_cape') {
+                clothesSVG = `<path d="M50 135 Q100 155 150 135 L162 172 Q100 185 38 172 Z" fill="#8B5CF6" opacity="0.85" stroke="#DDD6FE" stroke-width="2"/>`;
+            }
+
+            let accSVG = '';
+            if (appearance.equippedAccessory === 'item_glasses') {
+                accSVG = `
+                    <circle cx="78" cy="112" r="13" fill="none" stroke="#5A4A5E" stroke-width="3"/>
+                    <circle cx="122" cy="112" r="13" fill="none" stroke="#5A4A5E" stroke-width="3"/>
+                    <line x1="91" y1="112" x2="109" y2="112" stroke="#5A4A5E" stroke-width="3"/>
+                `;
+            } else if (appearance.equippedAccessory === 'item_bell') {
+                accSVG = `
+                    <circle cx="100" cy="154" r="8" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                    <circle cx="100" cy="156" r="2" fill="#78350F"/>
+                `;
+            }
+
+            let decorSVG = '';
+            if (appearance.equippedDecor === 'item_cushion') {
+                decorSVG = `<ellipse cx="100" cy="174" rx="75" ry="14" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="3"/>`;
+            } else if (appearance.equippedDecor === 'item_wings') {
+                decorSVG = `
+                    <path d="M42 115 Q15 90 25 125 Q35 135 45 128" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+                    <path d="M158 115 Q185 90 175 125 Q165 135 155 128" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+                `;
+            }
+
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 200 200" class="${animClass} drop-shadow-md mx-auto overflow-visible">
+                    ${decorSVG}
+                    ${tailSVG}
+                    ${earsSVG}
+                    ${bodyPath}
+                    ${clothesSVG}
+                    ${patternSVG}
+                    ${eyesSVG}
+                    <!-- Cute Nose & Mouth -->
+                    <ellipse cx="100" cy="121" rx="4" ry="2.5" fill="#FF6B98"/>
+                    <path d="M93 126 Q96.5 131 100 126 Q103.5 131 107 126" fill="none" stroke="#5A4A5E" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Cute Little Paws -->
+                    <ellipse cx="75" cy="166" rx="12" ry="8" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="3"/>
+                    <ellipse cx="125" cy="166" rx="12" ry="8" fill="${appearance.bodyColor}" stroke="${strokeColor}" stroke-width="3"/>
+                    ${accSVG}
+                    ${hatSVG}
+                </svg>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 6. ROUTING & NAVIGATION CONTROLLER
+         * ============================================================================
+         */
+        function navigate(route, params = {}) {
+            playCuteSound('pop');
+            const user = getCurrentUser();
+
+            // Auth Guard
+            const publicRoutes = ['welcome', 'login', 'register'];
+            if (!user && !publicRoutes.includes(route)) {
+                route = 'welcome';
+            }
+            if (user && publicRoutes.includes(route)) {
+                route = 'home';
+            }
+
+            currentRoute = route;
+            if (params.petId) activePetId = params.petId;
+
+            // Toggle Header & Bottom Nav visibility
+            const header = document.getElementById('top-header');
+            const nav = document.getElementById('bottom-nav');
+            if (user) {
+                header.classList.remove('hidden');
+                nav.classList.remove('hidden');
+                updateHeaderUI();
+                updateActiveNav(route);
+            } else {
+                header.classList.add('hidden');
+                nav.classList.add('hidden');
+            }
+
+            // Render View
+            const main = document.getElementById('main-content');
+            main.scrollTop = 0;
+
+            switch (route) {
+                case 'welcome': main.innerHTML = renderWelcomeView(); break;
+                case 'login': main.innerHTML = renderLoginView(); break;
+                case 'register': main.innerHTML = renderRegisterView(); break;
+                case 'home': main.innerHTML = renderHomeView(); break;
+                case 'create-pet': main.innerHTML = renderPetCreationView(); break;
+                case 'mypet': main.innerHTML = renderMyPetView(); break;
+                case 'customize': main.innerHTML = renderCustomizeView(); break;
+                case 'wallet': main.innerHTML = renderWalletView(); break;
+                case 'shop': main.innerHTML = renderShopView(); break;
+                case 'inventory': main.innerHTML = renderInventoryView(); break;
+                case 'couple': main.innerHTML = renderCoupleView(); break;
+                case 'fusion': main.innerHTML = renderFusionView(); break;
+                case 'missions': main.innerHTML = renderMissionsView(); break;
+                case 'profile': main.innerHTML = renderProfileView(); break;
+                default: main.innerHTML = renderHomeView();
+            }
+        }
+
+        function updateHeaderUI() {
+            const user = getCurrentUser();
+            if (!user) return;
+            const wallet = getUserWallet(user.id);
+            const diaEl = document.getElementById('header-diamonds');
+            if (diaEl) diaEl.innerText = wallet.balance.toLocaleString();
+
+            const unreadCount = db.notifications.filter(n => n.userId === user.id && !n.read).length;
+            const badge = document.getElementById('notif-badge');
+            if (badge) {
+                if (unreadCount > 0) {
+                    badge.innerText = unreadCount;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateActiveNav(route) {
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const target = btn.getAttribute('data-nav');
+                // Map sub-pages to parent nav tabs
+                const isActive = target === route || 
+                    (target === 'mypet' && ['create-pet', 'customize', 'inventory'].includes(route)) ||
+                    (target === 'couple' && ['fusion'].includes(route)) ||
+                    (target === 'home' && ['missions', 'wallet'].includes(route));
+
+                if (isActive) {
+                    btn.classList.remove('text-pastel-textLight');
+                    btn.classList.add('text-pastel-pinkDeep', 'bg-pastel-pink/30', 'font-bold');
+                } else {
+                    btn.classList.add('text-pastel-textLight');
+                    btn.classList.remove('text-pastel-pinkDeep', 'bg-pastel-pink/30', 'font-bold');
+                }
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 7. PAGE VIEWS (All 14 Required Pages)
+         * ============================================================================
+         */
+
+        // 1. WELCOME / LANDING PAGE
+        function renderWelcomeView() {
+            const sampleApp = { shape: 'round', bodyColor: '#FFB7C5', eyeStyle: 'sparkle', eyeColor: '#4A3B47', earStyle: 'cat', tailStyle: 'curly', pattern: 'blush', equippedHat: 'item_crown' };
+            return `
+                <div class="min-h-[80vh] flex flex-col items-center justify-center text-center px-2 py-6">
+                    <div class="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border-2 border-pastel-pink text-xs font-semibold text-pastel-pinkDeep shadow-sm mb-4">
+                        <i class="fa-solid fa-sparkles"></i> Virtual Pet & Love Companion
+                    </div>
+
+                    <div class="relative mb-2">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-pastel-pink via-pastel-lavender to-pastel-blue rounded-full blur-xl opacity-60 animate-pulse"></div>
+                        ${renderPetSVG(sampleApp, 190, true)}
+                    </div>
+
+                    <h1 class="font-cute font-bold text-4xl md:text-5xl text-pastel-pinkDeep tracking-wide drop-shadow-sm mb-2">
+                        With U
+                    </h1>
+                    <p class="font-cute text-base md:text-lg text-pastel-textLight mb-6">
+                        "A Little World, Full of Love."<br>
+                        <span class="text-xs font-sans">โลกใบเล็กที่เต็มไปด้วยความรัก การดูแลสัตว์เลี้ยง และความทรงจำแสนอบอุ่น</span>
+                    </p>
+
+                    <div class="w-full max-w-xs space-y-3">
+                        <button onclick="navigate('register')" class="btn-kawaii w-full py-3.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-pastel-pinkDark text-white font-bold text-base shadow-lg shadow-pastel-pink/50 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-heart"></i> เริ่มต้นสร้างโลกของคุณ
+                        </button>
+                        <button onclick="navigate('login')" class="btn-kawaii w-full py-3.5 rounded-2xl bg-white border-2 border-pastel-pink text-pastel-text font-semibold text-base hover:bg-pastel-pink/20">
+                            เข้าสู่ระบบ
+                        </button>
+                    </div>
+
+                    <!-- Quick Demo Login Card -->
+                    <div class="mt-8 glass-card rounded-3xl p-4 w-full max-w-sm text-left">
+                        <p class="text-xs font-bold text-pastel-pinkDeep mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ทดลองเล่นทันที (Demo Mode)
+                        </p>
+                        <p class="text-xs text-pastel-textLight mb-3">เข้าสู่ระบบด้วยบัญชีตัวอย่างเพื่อทดสอบระบบดูแลสัตว์เลี้ยง ร้านค้า และระบบคู่รักได้ทันที:</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="quickDemoLogin('usr_demo_1')" class="btn-kawaii p-2.5 rounded-2xl bg-pastel-pink/30 hover:bg-pastel-pink/50 border border-pastel-pink text-xs font-semibold flex items-center gap-2">
+                                <span class="text-xl">🐰</span>
+                                <div class="text-left">
+                                    <div class="text-pastel-text">มิมิ (Mimi)</div>
+                                    <div class="text-[10px] text-pastel-textLight">มีน้องโมจิ Lv.3</div>
+                                </div>
+                            </button>
+                            <button onclick="quickDemoLogin('usr_demo_2')" class="btn-kawaii p-2.5 rounded-2xl bg-pastel-blue/40 hover:bg-pastel-blue/60 border border-pastel-blueDark text-xs font-semibold flex items-center gap-2">
+                                <span class="text-xl">🐻</span>
+                                <div class="text-left">
+                                    <div class="text-pastel-text">โตโต้ (Toto)</div>
+                                    <div class="text-[10px] text-pastel-textLight">มีน้องบราวนี่ Lv.3</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 2. REGISTER PAGE
+        function renderRegisterView() {
+            return `
+                <div class="max-w-sm mx-auto py-6">
+                    <button onclick="navigate('welcome')" class="mb-4 text-sm text-pastel-textLight hover:text-pastel-pinkDeep flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-left"></i> กลับหน้าแรก
+                    </button>
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-pastel-pink/50 text-pastel-pinkDeep text-2xl flex items-center justify-center mx-auto mb-2">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+                            <h2 class="font-cute font-bold text-2xl text-pastel-text">สมัครสมาชิกใหม่</h2>
+                            <p class="text-xs text-pastel-textLight">รับฟรี 300 เพชร 💎 และสร้างสัตว์เลี้ยงตัวแรก!</p>
+                        </div>
+
+                        <form onsubmit="handleRegister(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">เลือกอวตารของคุณ</label>
+                                <div class="flex justify-between gap-2" id="reg-avatars">
+                                    ${['🐰', '🐱', '🐻', '🦊', '🐼', '🐨'].map((av, idx) => `
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="avatar" value="${av}" class="peer hidden" ${idx === 0 ? 'checked' : ''}>
+                                            <div class="w-10 h-10 rounded-2xl bg-pastel-creamDark peer-checked:bg-pastel-pink peer-checked:ring-2 peer-checked:ring-pastel-pinkDeep flex items-center justify-center text-xl transition">
+                                                ${av}
+                                            </div>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">ชื่อเล่นที่แสดงในแอป</label>
+                                <input type="text" id="reg-name" required placeholder="เช่น น้องยู, พี่หมี..." class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 focus:border-pastel-pinkDeep focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">อีเมล</label>
+                                <input type="email" id="reg-email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 focus:border-pastel-pinkDeep focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">รหัสผ่าน</label>
+                                <input type="password" id="reg-pass" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 focus:border-pastel-pinkDeep focus:outline-none text-sm">
+                            </div>
+                            <button type="submit" class="btn-kawaii w-full py-3.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-pastel-pinkDark text-white font-bold shadow-md">
+                                สมัครสมาชิกและรับ 300 💎
+                            </button>
+                        </form>
+                        <p class="text-center text-xs text-pastel-textLight mt-4">
+                            มีบัญชีอยู่แล้ว? <button onclick="navigate('login')" class="text-pastel-pinkDeep font-bold underline">เข้าสู่ระบบ</button>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. LOGIN PAGE
+        function renderLoginView() {
+            return `
+                <div class="max-w-sm mx-auto py-8">
+                    <button onclick="navigate('welcome')" class="mb-4 text-sm text-pastel-textLight hover:text-pastel-pinkDeep flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-left"></i> กลับหน้าแรก
+                    </button>
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-pastel-lavender/60 text-purple-600 text-2xl flex items-center justify-center mx-auto mb-2">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h2 class="font-cute font-bold text-2xl text-pastel-text">ยินดีต้อนรับกลับ!</h2>
+                            <p class="text-xs text-pastel-textLight">สัตว์เลี้ยงของคุณกำลังรออยู่เลยนะ 🐾</p>
+                        </div>
+
+                        <form onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">อีเมล</label>
+                                <input type="email" id="login-email" required value="mimi@withu.app" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 focus:border-pastel-pinkDeep focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">รหัสผ่าน</label>
+                                <input type="password" id="login-pass" required value="123" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 focus:border-pastel-pinkDeep focus:outline-none text-sm">
+                            </div>
+                            <button type="submit" class="btn-kawaii w-full py-3.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-pastel-lavenderDark text-white font-bold shadow-md">
+                                เข้าสู่ระบบ
+                            </button>
+                        </form>
+                        <p class="text-center text-xs text-pastel-textLight mt-4">
+                            ยังไม่มีบัญชี? <button onclick="navigate('register')" class="text-pastel-pinkDeep font-bold underline">สมัครสมาชิก</button>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. HOME DASHBOARD
+        function renderHomeView() {
+            const user = getCurrentUser();
+            const pets = getUserPets(user.id);
+            const partner = getPartnerUser(user.id);
+            const couple = getCoupleInfo(user.id);
+            const claimableMissions = db.userMissions.filter(um => um.userId === user.id && um.completed && !um.claimed).length;
+
+            // Default active pet
+            if (!activePetId || !pets.find(p => p.id === activePetId)) {
+                activePetId = pets.length > 0 ? pets[0].id : null;
+            }
+            const mainPet = pets.find(p => p.id === activePetId);
+            const mainApp = mainPet ? getPetAppearance(mainPet.id) : null;
+
+            return `
+                <div class="space-y-5">
+                    <!-- Greeting & Couple Status Banner -->
+                    <div class="glass-card rounded-3xl p-4 flex items-center justify-between bg-gradient-to-r from-white via-pastel-pink/20 to-pastel-lavender/30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-white border-2 border-pastel-pink flex items-center justify-center text-2xl shadow-sm">
+                                ${user.avatar}
+                            </div>
+                            <div>
+                                <div class="text-xs text-pastel-textLight">สวัสดีตอนเช้าคนน่ารัก ✨</div>
+                                <h2 class="font-bold text-base text-pastel-text">${user.displayName}</h2>
+                                ${partner ? `
+                                    <div class="inline-flex items-center gap-1 text-[11px] bg-pastel-pink/50 text-pastel-pinkDeep px-2 py-0.5 rounded-full font-semibold mt-0.5">
+                                        <i class="fa-solid fa-heart text-[9px]"></i> คู่รักกับ ${partner.displayName} (Love ${couple.loveScore})
+                                    </div>
+                                ` : `
+                                    <button onclick="navigate('couple')" class="text-[11px] text-purple-600 underline font-medium mt-0.5">
+                                        + เชื่อมต่อกับคนรักของคุณ
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                        <button onclick="navigate('missions')" class="btn-kawaii relative bg-white p-3 rounded-2xl border-2 border-pastel-creamDark shadow-sm flex flex-col items-center">
+                            <i class="fa-solid fa-scroll text-amber-500 text-lg"></i>
+                            <span class="text-[10px] font-bold mt-0.5">ภารกิจ</span>
+                            ${claimableMissions > 0 ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce">${claimableMissions}</span>` : ''}
+                        </button>
+                    </div>
+
+                    <!-- Main Pet Showcase Card -->
+                    ${mainPet ? `
+                        <div class="glass-card rounded-[2rem] p-5 text-center relative overflow-hidden">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="bg-pastel-lavender/60 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">
+                                    Lv.${mainPet.level} • EXP ${mainPet.exp}/100
+                                </span>
+                                ${mainPet.isFusion ? `<span class="bg-gradient-to-r from-pink-400 to-purple-400 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-sparkles"></i> ลูกผสมแห่งรัก</span>` : ''}
+                                <button onclick="navigate('mypet')" class="text-xs text-pastel-pinkDeep font-semibold hover:underline">
+                                    ดูแลเต็มรูปแบบ <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <div onclick="petTapInteraction(event, '${mainPet.id}')" class="cursor-pointer py-2 relative select-none" title="จิ้มเพื่อเล่นกับน้อง!">
+                                ${renderPetSVG(mainApp, 175, true)}
+                                <div class="text-[11px] text-pastel-textLight mt-1 animate-pulse">จิ้มที่ตัวน้องเพื่อส่งความรัก 💕</div>
+                            </div>
+
+                            <h3 class="font-cute font-bold text-xl text-pastel-text mt-1">${mainPet.name}</h3>
+
+                            <!-- Quick Status Bars -->
+                            <div class="grid grid-cols-3 gap-2.5 mt-4 text-left">
+                                <div class="bg-white/80 p-2.5 rounded-2xl border border-pink-100">
+                                    <div class="flex justify-between text-[11px] font-semibold mb-1">
+                                        <span>💖 ความสุข</span>
+                                        <span>${mainPet.happiness}%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-pink-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-pastel-pinkDeep rounded-full transition-all duration-500" style="width: ${mainPet.happiness}%"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/80 p-2.5 rounded-2xl border border-amber-100">
+                                    <div class="flex justify-between text-[11px] font-semibold mb-1">
+                                        <span>🍙 ความอิ่ม</span>
+                                        <span>${mainPet.hunger}%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-amber-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: ${mainPet.hunger}%"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/80 p-2.5 rounded-2xl border border-sky-100">
+                                    <div class="flex justify-between text-[11px] font-semibold mb-1">
+                                        <span>⚡ พลังงาน</span>
+                                        <span>${mainPet.energy}%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-sky-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: ${mainPet.energy}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Care Buttons -->
+                            <div class="grid grid-cols-4 gap-2 mt-4">
+                                <button onclick="carePet(event, '${mainPet.id}', 'feed')" class="btn-kawaii bg-amber-100 hover:bg-amber-200 text-amber-800 py-2.5 rounded-2xl flex flex-col items-center gap-1 border border-amber-200">
+                                    <span class="text-lg">🍓</span>
+                                    <span class="text-[11px] font-bold">ให้อาหาร</span>
+                                </button>
+                                <button onclick="carePet(event, '${mainPet.id}', 'play')" class="btn-kawaii bg-pink-100 hover:bg-pink-200 text-pink-800 py-2.5 rounded-2xl flex flex-col items-center gap-1 border border-pink-200">
+                                    <span class="text-lg">🧶</span>
+                                    <span class="text-[11px] font-bold">เล่นด้วย</span>
+                                </button>
+                                <button onclick="carePet(event, '${mainPet.id}', 'bath')" class="btn-kawaii bg-sky-100 hover:bg-sky-200 text-sky-800 py-2.5 rounded-2xl flex flex-col items-center gap-1 border border-sky-200">
+                                    <span class="text-lg">🫧</span>
+                                    <span class="text-[11px] font-bold">อาบน้ำ</span>
+                                </button>
+                                <button onclick="carePet(event, '${mainPet.id}', 'sleep')" class="btn-kawaii bg-purple-100 hover:bg-purple-200 text-purple-800 py-2.5 rounded-2xl flex flex-col items-center gap-1 border border-purple-200">
+                                    <span class="text-lg">💤</span>
+                                    <span class="text-[11px] font-bold">พักผ่อน</span>
+                                </button>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="glass-card rounded-3xl p-8 text-center">
+                            <div class="text-5xl mb-3">🥚</div>
+                            <h3 class="font-cute font-bold text-xl mb-1">คุณยังไม่มีสัตว์เลี้ยงเลย!</h3>
+                            <p class="text-xs text-pastel-textLight mb-4">มาสร้างเพื่อนตัวน้อยสุดน่ารักในแบบของคุณกันเถอะ</p>
+                            <button onclick="navigate('create-pet')" class="btn-kawaii px-6 py-3 rounded-2xl bg-pastel-pinkDeep text-white font-bold shadow-md">
+                                + สร้างสัตว์เลี้ยงตัวแรก
+                            </button>
+                        </div>
+                    `}
+
+                    <!-- Quick Menu Grid (All Features Accessible) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button onclick="navigate('create-pet')" class="btn-kawaii glass-card p-3.5 rounded-3xl flex items-center gap-3 text-left">
+                            <div class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-500 flex items-center justify-center text-lg"><i class="fa-solid fa-egg"></i></div>
+                            <div>
+                                <div class="text-xs font-bold">รับเลี้ยงเพิ่ม</div>
+                                <div class="text-[10px] text-pastel-textLight">สร้างตัวใหม่</div>
+                            </div>
+                        </button>
+                        <button onclick="navigate('customize')" class="btn-kawaii glass-card p-3.5 rounded-3xl flex items-center gap-3 text-left">
+                            <div class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-500 flex items-center justify-center text-lg"><i class="fa-solid fa-shirt"></i></div>
+                            <div>
+                                <div class="text-xs font-bold">แต่งตัวน้อง</div>
+                                <div class="text-[10px] text-pastel-textLight">ใส่หมวก/ชุด</div>
+                            </div>
+                        </button>
+                        <button onclick="navigate('fusion')" class="btn-kawaii glass-card p-3.5 rounded-3xl flex items-center gap-3 text-left">
+                            <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div>
+                                <div class="text-xs font-bold">ผสมสัตว์เลี้ยง</div>
+                                <div class="text-[10px] text-pastel-textLight">ฟีเจอร์คู่รัก</div>
+                            </div>
+                        </button>
+                        <button onclick="navigate('inventory')" class="btn-kawaii glass-card p-3.5 rounded-3xl flex items-center gap-3 text-left">
+                            <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-box-open"></i></div>
+                            <div>
+                                <div class="text-xs font-bold">กระเป๋าไอเทม</div>
+                                <div class="text-[10px] text-pastel-textLight">ของที่มีทั้งหมด</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Recent Pet Activities Log -->
+                    <div class="glass-card rounded-3xl p-4">
+                        <h4 class="font-bold text-sm mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-pastel-pinkDeep"></i> บันทึกความน่ารักล่าสุด
+                        </h4>
+                        <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
+                            ${db.petActivities.slice(0, 6).map(act => {
+                                const p = db.pets.find(x => x.id === act.petId);
+                                const u = db.users.find(x => x.id === act.userId);
+                                return `
+                                    <div class="flex items-center justify-between text-xs bg-white/70 px-3 py-2 rounded-xl">
+                                        <span><b>${u ? u.displayName : 'ผู้ใช้'}</b> ${act.note} (${p ? p.name : 'สัตว์เลี้ยง'})</span>
+                                        <span class="text-[10px] text-pastel-textLight">${new Date(act.createdAt).toLocaleTimeString('th-TH', {hour: '2-digit', minute:'2-digit'})}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. PET CREATION PAGE (Real-time SVG Customizer)
+        function renderPetCreationView() {
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="navigate('home')" class="text-sm text-pastel-textLight hover:text-pastel-pinkDeep">
+                            <i class="fa-solid fa-arrow-left"></i> กลับ
+                        </button>
+                        <h2 class="font-cute font-bold text-xl text-pastel-pinkDeep">สร้างสัตว์เลี้ยงตัวใหม่ 🐾</h2>
+                        <div class="w-8"></div>
+                    </div>
+
+                    <!-- Real-time Preview Box -->
+                    <div class="glass-card rounded-3xl p-5 text-center bg-gradient-to-b from-white to-pastel-pink/20 sticky top-0 z-10">
+                        <div id="pet-creation-preview">
+                            ${renderPetSVG(creationDraft, 165, true)}
+                        </div>
+                        <div class="mt-2 max-w-xs mx-auto">
+                            <input type="text" id="new-pet-name" value="${creationDraft.name}" oninput="creationDraft.name = this.value" placeholder="ตั้งชื่อให้น้องตรงนี้เลย..." class="w-full text-center font-cute font-bold text-base px-4 py-2 rounded-2xl bg-white border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Customization Controls -->
+                    <div class="glass-card rounded-3xl p-5 space-y-4">
+                        <!-- Species -->
+                        <div>
+                            <label class="block text-xs font-bold mb-2">1. เลือกสายพันธุ์</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${MASTER_DATA.petSpecies.map(sp => `
+                                    <button type="button" onclick="updateCreationDraft('speciesId', '${sp.id}')" class="p-2.5 rounded-2xl border-2 text-left transition ${creationDraft.speciesId === sp.id ? 'bg-pastel-pink/40 border-pastel-pinkDeep font-bold' : 'bg-white border-gray-100'}">
+                                        <div class="text-xs">${sp.name}</div>
+                                        <div class="text-[10px] text-pastel-textLight font-normal">${sp.desc}</div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Body Color -->
+                        <div>
+                            <label class="block text-xs font-bold mb-2">2. สีลำตัว</label>
+                            <div class="flex flex-wrap gap-2.5">
+                                ${MASTER_DATA.colors.map(col => `
+                                    <button type="button" onclick="updateCreationDraft('bodyColor', '${col.hex}')" class="w-9 h-9 rounded-full border-4 transition ${creationDraft.bodyColor === col.hex ? 'border-pastel-text scale-110 shadow-md' : 'border-white'}" style="background-color: ${col.hex}" title="${col.name}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Shape -->
+                        <div>
+                            <label class="block text-xs font-bold mb-2">3. รูปร่าง</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                ${MASTER_DATA.shapes.map(sh => `
+                                    <button type="button" onclick="updateCreationDraft('shape', '${sh.id}')" class="py-2 px-3 rounded-xl border-2 text-xs ${creationDraft.shape === sh.id ? 'bg-pastel-lavender/60 border-purple-400 font-bold' : 'bg-white border-gray-100'}">
+                                        ${sh.name}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Ears & Tail -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-2">4. รูปแบบหู</label>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    ${MASTER_DATA.earStyles.map(ear => `
+                                        <button type="button" onclick="updateCreationDraft('earStyle', '${ear.id}')" class="py-2 px-2 rounded-xl border-2 text-xs ${creationDraft.earStyle === ear.id ? 'bg-pastel-pink/40 border-pastel-pinkDeep font-bold' : 'bg-white border-gray-100'}">
+                                            ${ear.name}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-2">5. รูปแบบหาง</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    ${MASTER_DATA.tailStyles.map(tail => `
+                                        <button type="button" onclick="updateCreationDraft('tailStyle', '${tail.id}')" class="py-2 px-2 rounded-xl border-2 text-xs ${creationDraft.tailStyle === tail.id ? 'bg-pastel-pink/40 border-pastel-pinkDeep font-bold' : 'bg-white border-gray-100'}">
+                                            ${tail.name}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Eyes & Eye Color -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-2">6. รูปแบบดวงตา</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    ${MASTER_DATA.eyeStyles.map(eye => `
+                                        <button type="button" onclick="updateCreationDraft('eyeStyle', '${eye.id}')" class="py-2 px-2 rounded-xl border-2 text-xs ${creationDraft.eyeStyle === eye.id ? 'bg-pastel-blue/50 border-sky-400 font-bold' : 'bg-white border-gray-100'}">
+                                            ${eye.name}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-2">7. สีดวงตา</label>
+                                <div class="flex gap-2.5">
+                                    ${MASTER_DATA.eyeColors.map(ec => `
+                                        <button type="button" onclick="updateCreationDraft('eyeColor', '${ec.hex}')" class="w-8 h-8 rounded-full border-4 ${creationDraft.eyeColor === ec.hex ? 'border-pastel-pinkDeep scale-110' : 'border-white'}" style="background-color: ${ec.hex}" title="${ec.name}"></button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pattern -->
+                        <div>
+                            <label class="block text-xs font-bold mb-2">8. ลวดลายพิเศษ</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                ${MASTER_DATA.patterns.map(pat => `
+                                    <button type="button" onclick="updateCreationDraft('pattern', '${pat.id}')" class="py-2 px-2 rounded-xl border-2 text-xs ${creationDraft.pattern === pat.id ? 'bg-pastel-mint/70 border-emerald-400 font-bold' : 'bg-white border-gray-100'}">
+                                        ${pat.name}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <button onclick="submitCreatePet()" class="btn-kawaii w-full py-4 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-pastel-lavenderDark text-white font-bold text-base shadow-lg mt-4">
+                            ✨ ยืนยันการสร้างสัตว์เลี้ยง ✨
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 6. MY PET PAGE (Detailed Care & Multi-pet Switcher)
+        function renderMyPetView() {
+            const user = getCurrentUser();
+            const pets = getUserPets(user.id);
+            if (pets.length === 0) {
+                return renderHomeView();
+            }
+            if (!activePetId || !pets.find(p => p.id === activePetId)) {
+                activePetId = pets[0].id;
+            }
+            const pet = pets.find(p => p.id === activePetId);
+            const app = getPetAppearance(pet.id);
+            const species = MASTER_DATA.petSpecies.find(s => s.id === pet.speciesId);
+
+            // Check parents if fusion pet
+            let parentsInfo = '';
+            if (pet.isFusion) {
+                const p1 = db.pets.find(x => x.id === pet.parent1Id);
+                const p2 = db.pets.find(x => x.id === pet.parent2Id);
+                parentsInfo = `
+                    <div class="mt-2 inline-flex items-center gap-1.5 bg-pink-50 border border-pink-200 px-3 py-1 rounded-full text-[11px] text-pink-700">
+                        <i class="fa-solid fa-heart"></i> เกิดจาก: <b>${p1 ? p1.name : 'พ่อ'}</b> + <b>${p2 ? p2.name : 'แม่'}</b>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="space-y-4">
+                    <!-- Pet Switcher Pills -->
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                        ${pets.map(p => `
+                            <button onclick="activePetId='${p.id}'; navigate('mypet')" class="px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition ${p.id === pet.id ? 'bg-pastel-pinkDeep text-white shadow-md' : 'bg-white text-pastel-text border border-pastel-pink/50'}">
+                                ${p.isFusion ? '💖 ' : '🐾 '}${p.name} (Lv.${p.level})
+                            </button>
+                        `).join('')}
+                        <button onclick="navigate('create-pet')" class="px-3 py-2 rounded-2xl text-xs font-bold bg-pastel-creamDark text-pastel-pinkDeep border border-dashed border-pastel-pinkDeep whitespace-nowrap">
+                            + รับเพิ่ม
+                        </button>
+                    </div>
+
+                    <!-- Pet Stage Card -->
+                    <div class="glass-card rounded-[2rem] p-6 text-center relative">
+                        <div class="flex justify-between items-start">
+                            <div class="text-left">
+                                <span class="text-[11px] font-bold text-purple-600 bg-pastel-lavender/60 px-2.5 py-0.5 rounded-full">
+                                    ${species ? species.name : 'สัตว์เลี้ยงวิเศษ'}
+                                </span>
+                                <h2 class="font-cute font-bold text-2xl text-pastel-text mt-1">${pet.name}</h2>
+                            </div>
+                            <button onclick="navigate('customize')" class="btn-kawaii bg-pastel-pink/40 hover:bg-pastel-pink/70 text-pastel-pinkDeep px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-shirt"></i> แต่งตัว
+                            </button>
+                        </div>
+
+                        ${parentsInfo}
+
+                        <div onclick="petTapInteraction(event, '${pet.id}')" class="my-4 cursor-pointer select-none">
+                            ${renderPetSVG(app, 210, true)}
+                        </div>
+
+                        <!-- Level & EXP Bar -->
+                        <div class="max-w-xs mx-auto mb-5">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-pastel-pinkDeep">Level ${pet.level}</span>
+                                <span class="text-pastel-textLight">EXP: ${pet.exp} / 100</span>
+                            </div>
+                            <div class="w-full h-3 bg-pastel-creamDark rounded-full overflow-hidden border border-pastel-pink/40">
+                                <div class="h-full bg-gradient-to-r from-pastel-pinkDeep to-purple-400 rounded-full transition-all duration-500" style="width: ${pet.exp}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Stats -->
+                        <div class="grid grid-cols-3 gap-3 mb-5">
+                            <div class="bg-pink-50/80 p-3 rounded-2xl border border-pink-200">
+                                <div class="text-lg">💖</div>
+                                <div class="text-xs font-bold mt-1">ความสุข</div>
+                                <div class="text-sm font-extrabold text-pink-600">${pet.happiness}/100</div>
+                            </div>
+                            <div class="bg-amber-50/80 p-3 rounded-2xl border border-amber-200">
+                                <div class="text-lg">🍙</div>
+                                <div class="text-xs font-bold mt-1">ความอิ่ม</div>
+                                <div class="text-sm font-extrabold text-amber-600">${pet.hunger}/100</div>
+                            </div>
+                            <div class="bg-sky-50/80 p-3 rounded-2xl border border-sky-200">
+                                <div class="text-lg">⚡</div>
+                                <div class="text-xs font-bold mt-1">พลังงาน</div>
+                                <div class="text-sm font-extrabold text-sky-600">${pet.energy}/100</div>
+                            </div>
+                        </div>
+
+                        <!-- Care Actions with Rewards Info -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="carePet(event, '${pet.id}', 'feed')" class="btn-kawaii p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-200 flex items-center gap-3 text-left">
+                                <span class="text-2xl">🍱</span>
+                                <div>
+                                    <div class="text-xs font-bold text-amber-900">ให้อาหารแสนอร่อย</div>
+                                    <div class="text-[10px] text-amber-700">+25 อิ่ม • +15 EXP • +5 💎</div>
+                                </div>
+                            </button>
+                            <button onclick="carePet(event, '${pet.id}', 'play')" class="btn-kawaii p-3.5 rounded-2xl bg-gradient-to-r from-pink-100 to-rose-100 border-2 border-pink-200 flex items-center gap-3 text-left">
+                                <span class="text-2xl">🧸</span>
+                                <div>
+                                    <div class="text-xs font-bold text-pink-900">เล่นของเล่นด้วยกัน</div>
+                                    <div class="text-[10px] text-pink-700">+25 สุข • +20 EXP • +5 💎</div>
+                                </div>
+                            </button>
+                            <button onclick="carePet(event, '${pet.id}', 'bath')" class="btn-kawaii p-3.5 rounded-2xl bg-gradient-to-r from-sky-100 to-cyan-100 border-2 border-sky-200 flex items-center gap-3 text-left">
+                                <span class="text-2xl">🛁</span>
+                                <div>
+                                    <div class="text-xs font-bold text-sky-900">อาบน้ำฟองสบู่หอม</div>
+                                    <div class="text-[10px] text-sky-700">+20 สุข • +15 EXP • +5 💎</div>
+                                </div>
+                            </button>
+                            <button onclick="carePet(event, '${pet.id}', 'sleep')" class="btn-kawaii p-3.5 rounded-2xl bg-gradient-to-r from-purple-100 to-indigo-100 border-2 border-purple-200 flex items-center gap-3 text-left">
+                                <span class="text-2xl">🌙</span>
+                                <div>
+                                    <div class="text-xs font-bold text-purple-900">กล่อมนอนพักผ่อน</div>
+                                    <div class="text-[10px] text-purple-700">+40 พลังงาน • +10 EXP</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 7. PET CUSTOMIZATION PAGE (Equip Owned Items)
+        function renderCustomizeView() {
+            const user = getCurrentUser();
+            const pets = getUserPets(user.id);
+            const pet = pets.find(p => p.id === activePetId) || pets[0];
+            if (!pet) return renderHomeView();
+
+            const app = getPetAppearance(pet.id);
+            const myInv = db.userInventory.filter(i => i.userId === user.id && i.quantity > 0);
+            const ownedItems = myInv.map(inv => MASTER_DATA.items.find(m => m.id === inv.itemId)).filter(Boolean);
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="navigate('mypet')" class="text-sm text-pastel-textLight hover:text-pastel-pinkDeep">
+                            <i class="fa-solid fa-arrow-left"></i> กลับ
+                        </button>
+                        <h2 class="font-cute font-bold text-xl text-pastel-pinkDeep">ห้องแต่งตัวของ ${pet.name} 🎀</h2>
+                        <button onclick="navigate('shop')" class="text-xs bg-pastel-pink/40 text-pastel-pinkDeep px-3 py-1.5 rounded-full font-bold">
+                            + ซื้อชุดเพิ่ม
+                        </button>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 text-center bg-gradient-to-b from-white to-pastel-lavender/30">
+                        ${renderPetSVG(app, 200, true)}
+                        <div class="mt-3 flex justify-center gap-2 flex-wrap">
+                            <button onclick="unequipAll('${pet.id}')" class="text-xs px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-gray-500 hover:bg-gray-50">
+                                ถอดชุดทั้งหมด
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-5">
+                        <h3 class="font-bold text-sm mb-3">ไอเทมในตู้เสื้อผ้าของคุณ (${ownedItems.length} ชิ้น)</h3>
+                        ${ownedItems.length === 0 ? `
+                            <div class="text-center py-6">
+                                <p class="text-xs text-pastel-textLight mb-3">คุณยังไม่มีเสื้อผ้าหรือเครื่องประดับเลย</p>
+                                <button onclick="navigate('shop')" class="btn-kawaii px-5 py-2.5 rounded-2xl bg-pastel-pinkDeep text-white text-xs font-bold">
+                                    ไปช้อปปิ้งที่ร้านค้ากันเถอะ! 🛍️
+                                </button>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                ${ownedItems.map(item => {
+                                    const isEquipped = app.equippedHat === item.id || app.equippedClothes === item.id || app.equippedAccessory === item.id || app.equippedDecor === item.id;
+                                    return `
+                                        <div class="p-3 rounded-2xl border-2 transition flex flex-col justify-between ${isEquipped ? 'bg-pastel-pink/30 border-pastel-pinkDeep' : 'bg-white border-gray-100'}">
+                                            <div class="text-center">
+                                                <div class="text-3xl mb-1">${item.icon}</div>
+                                                <div class="text-xs font-bold">${item.name}</div>
+                                                <div class="text-[10px] text-pastel-textLight">${item.desc}</div>
+                                            </div>
+                                            <button onclick="toggleEquipItem('${pet.id}', '${item.id}')" class="btn-kawaii mt-3 w-full py-1.5 rounded-xl text-xs font-bold ${isEquipped ? 'bg-pastel-pinkDeep text-white' : 'bg-pastel-creamDark text-pastel-text'}">
+                                                ${isEquipped ? 'กำลังสวมใส่ ✓' : 'สวมใส่'}
+                                            </button>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 8. DIAMOND WALLET PAGE
+        function renderWalletView() {
+            const user = getCurrentUser();
+            const wallet = getUserWallet(user.id);
+            const txs = db.diamondTransactions.filter(t => t.walletId === wallet.id);
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="navigate('home')" class="text-sm text-pastel-textLight hover:text-pastel-pinkDeep">
+                            <i class="fa-solid fa-arrow-left"></i> กลับ
+                        </button>
+                        <h2 class="font-cute font-bold text-xl text-sky-600">กระเป๋าเพชร With U 💎</h2>
+                        <div class="w-8"></div>
+                    </div>
+
+                    <!-- Balance Card -->
+                    <div class="rounded-3xl p-6 bg-gradient-to-tr from-sky-400 via-blue-300 to-purple-300 text-white shadow-xl relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="text-xs opacity-90 font-medium">ยอดเพชรคงเหลือของคุณ</div>
+                            <div class="text-4xl font-extrabold mt-1 flex items-center gap-2">
+                                <i class="fa-solid fa-gem"></i> ${wallet.balance.toLocaleString()}
+                            </div>
+                            <p class="text-[11px] opacity-90 mt-2">สะสมเพชรได้จากการดูแลสัตว์เลี้ยง ทำภารกิจ และกิจกรรมคู่รัก</p>
+                        </div>
+                        <i class="fa-solid fa-gem text-8xl absolute -right-4 -bottom-4 opacity-20 rotate-12"></i>
+                    </div>
+
+                    <!-- Free Daily Bonus Claim -->
+                    <div class="glass-card rounded-3xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-500 flex items-center justify-center text-xl">🎁</div>
+                            <div>
+                                <div class="text-xs font-bold">กล่องของขวัญรายวัน</div>
+                                <div class="text-[11px] text-pastel-textLight">รับเพชรฟรีสำหรับคนรักสัตว์ +50 💎</div>
+                            </div>
+                        </div>
+                        <button onclick="claimDailyDiamonds()" class="btn-kawaii px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs font-bold shadow-sm">
+                            รับฟรี!
+                        </button>
+                    </div>
+
+                    <!-- Transaction History -->
+                    <div class="glass-card rounded-3xl p-5">
+                        <h3 class="font-bold text-sm mb-3">ประวัติการได้รับและใช้เพชร</h3>
+                        <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                            ${txs.length === 0 ? `<p class="text-xs text-center text-pastel-textLight py-4">ยังไม่มีประวัติรายการ</p>` : txs.map(tx => `
+                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/80 border border-gray-100">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-xl flex items-center justify-center text-sm ${tx.type === 'earn' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}">
+                                            <i class="fa-solid ${tx.type === 'earn' ? 'fa-arrow-down' : 'fa-bag-shopping'}"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-semibold">${tx.reason}</div>
+                                            <div class="text-[10px] text-pastel-textLight">${new Date(tx.createdAt).toLocaleString('th-TH')}</div>
+                                        </div>
+                                    </div>
+                                    <div class="font-bold text-sm ${tx.type === 'earn' ? 'text-emerald-600' : 'text-rose-500'}">
+                                        ${tx.type === 'earn' ? '+' : '-'}${tx.amount} 💎
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 9. PET SHOP PAGE
+        let shopFilter = 'all';
+        function renderShopView() {
+            const user = getCurrentUser();
+            const wallet = getUserWallet(user.id);
+            const categories = [
+                { id: 'all', name: 'ทั้งหมด' },
+                { id: 'hat', name: 'หมวก 👑' },
+                { id: 'clothes', name: 'เสื้อผ้า 🧣' },
+                { id: 'accessory', name: 'เครื่องประดับ 👓' },
+                { id: 'decor', name: 'ของตกแต่ง ☁️' },
+                { id: 'special', name: 'พิเศษ ✨' }
+            ];
+
+            const filteredItems = shopFilter === 'all' 
+                ? MASTER_DATA.items 
+                : MASTER_DATA.items.filter(i => i.category === shopFilter);
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="font-cute font-bold text-2xl text-pastel-pinkDeep">ร้านค้าแสนน่ารัก 🛍️</h2>
+                            <p class="text-xs text-pastel-textLight">เลือกซื้อไอเทมไปแต่งตัวให้ลูกรักกันเถอะ</p>
+                        </div>
+                        <button onclick="navigate('inventory')" class="btn-kawaii bg-white border-2 border-pastel-pink px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-box-open text-amber-500"></i> กระเป๋าของฉัน
+                        </button>
+                    </div>
+
+                    <!-- Category Tabs -->
+                    <div class="flex gap-2 overflow-x-auto pb-1">
+                        ${categories.map(cat => `
+                            <button onclick="shopFilter='${cat.id}'; navigate('shop')" class="px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition ${shopFilter === cat.id ? 'bg-pastel-pinkDeep text-white shadow-sm' : 'bg-white text-pastel-text'}">
+                                ${cat.name}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Shop Items Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        ${filteredItems.map(item => {
+                            const owned = db.userInventory.find(i => i.userId === user.id && i.itemId === item.id);
+                            return `
+                                <div class="glass-card rounded-3xl p-4 flex flex-col justify-between relative overflow-hidden">
+                                    ${item.limited ? `<span class="absolute top-2.5 right-2.5 bg-gradient-to-r from-amber-400 to-pink-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">LIMITED</span>` : ''}
+                                    <div class="text-center mt-2">
+                                        <div class="w-16 h-16 rounded-2xl bg-pastel-creamDark mx-auto flex items-center justify-center text-4xl mb-2 shadow-inner">
+                                            ${item.icon}
+                                        </div>
+                                        <h3 class="font-bold text-sm text-pastel-text">${item.name}</h3>
+                                        <p class="text-[11px] text-pastel-textLight mt-1 line-clamp-2">${item.desc}</p>
+                                    </div>
+                                    <div class="mt-4">
+                                        ${owned && item.id !== 'item_potion' ? `
+                                            <button onclick="navigate('customize')" class="w-full py-2 rounded-2xl bg-emerald-100 text-emerald-700 text-xs font-bold">
+                                                มีแล้ว (ไปสวมใส่) ✓
+                                            </button>
+                                        ` : `
+                                            <button onclick="buyShopItem('${item.id}')" class="btn-kawaii w-full py-2.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-pastel-pinkDark text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1">
+                                                <span>ซื้อเลย</span>
+                                                <span class="bg-white/25 px-2 py-0.5 rounded-full">${item.price} 💎</span>
+                                            </button>
+                                        `}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 10. INVENTORY PAGE
+        function renderInventoryView() {
+            const user = getCurrentUser();
+            const myInv = db.userInventory.filter(i => i.userId === user.id && i.quantity > 0);
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="navigate('shop')" class="text-sm text-pastel-textLight hover:text-pastel-pinkDeep">
+                            <i class="fa-solid fa-arrow-left"></i> กลับร้านค้า
+                        </button>
+                        <h2 class="font-cute font-bold text-xl text-pastel-pinkDeep">กระเป๋าไอเทมของฉัน 🎒</h2>
+                        <div class="w-8"></div>
+                    </div>
+
+                    ${myInv.length === 0 ? `
+                        <div class="glass-card rounded-3xl p-8 text-center">
+                            <div class="text-5xl mb-3">🛍️</div>
+                            <h3 class="font-bold text-base mb-1">กระเป๋ายังว่างเปล่าอยู่เลย</h3>
+                            <p class="text-xs text-pastel-textLight mb-4">แวะไปดูหมวกน่ารักๆ และของตกแต่งที่ร้านค้าสิ!</p>
+                            <button onclick="navigate('shop')" class="btn-kawaii px-6 py-3 rounded-2xl bg-pastel-pinkDeep text-white text-xs font-bold">
+                                ไปร้านค้า Pet Shop
+                            </button>
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            ${myInv.map(inv => {
+                                const item = MASTER_DATA.items.find(m => m.id === inv.itemId);
+                                if (!item) return '';
+                                return `
+                                    <div class="glass-card rounded-3xl p-4 text-center flex flex-col justify-between">
+                                        <div>
+                                            <div class="text-4xl mb-2">${item.icon}</div>
+                                            <div class="font-bold text-sm">${item.name}</div>
+                                            <div class="text-[11px] text-pastel-pinkDeep font-semibold mt-0.5">จำนวน: ${inv.quantity} ชิ้น</div>
+                                            <p class="text-[10px] text-pastel-textLight mt-1">${item.desc}</p>
+                                        </div>
+                                        <div class="mt-3">
+                                            ${item.id === 'item_potion' ? `
+                                                <button onclick="usePotionItem()" class="btn-kawaii w-full py-2 rounded-xl bg-purple-500 text-white text-xs font-bold">
+                                                    ใช้กับสัตว์เลี้ยง ✨
+                                                </button>
+                                            ` : `
+                                                <button onclick="navigate('customize')" class="btn-kawaii w-full py-2 rounded-xl bg-pastel-pink/50 text-pastel-pinkDeep text-xs font-bold">
+                                                    นำไปแต่งตัว 🎀
+                                                </button>
+                                            `}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // 11. COUPLE MODE PAGE
+        function renderCoupleView() {
+            const user = getCurrentUser();
+            const couple = getCoupleInfo(user.id);
+            const partner = getPartnerUser(user.id);
+
+            if (!couple || !partner) {
+                // Single Mode: Show Invite Code & Partner Linking Form
+                const otherDemo = db.users.find(u => u.id !== user.id);
+                return `
+                    <div class="space-y-4">
+                        <div class="text-center py-2">
+                            <div class="inline-block p-3 rounded-full bg-pastel-pink/40 text-pastel-pinkDeep text-2xl mb-2 animate-bounce-slow">
+                                💕
+                            </div>
+                            <h2 class="font-cute font-bold text-2xl text-pastel-pinkDeep">Couple Mode • พื้นที่ของสองเรา</h2>
+                            <p class="text-xs text-pastel-textLight">เชื่อมบัญชีกับคนรัก เพื่อเลี้ยงสัตว์ด้วยกัน ทำภารกิจคู่ และผสมสัตว์เลี้ยงสุดพิเศษ!</p>
+                        </div>
+
+                        <!-- Your Invite Code Card -->
+                        <div class="glass-card rounded-3xl p-5 text-center border-2 border-pastel-pink">
+                            <div class="text-xs font-semibold text-pastel-textLight mb-1">รหัสเชิญคู่รักของคุณ</div>
+                            <div class="flex items-center justify-center gap-2 my-2">
+                                <span class="font-mono font-extrabold text-2xl tracking-widest text-pastel-pinkDeep bg-pink-50 px-5 py-2 rounded-2xl border border-pink-200">
+                                    ${user.inviteCode}
+                                </span>
+                                <button onclick="copyInviteCode('${user.inviteCode}')" class="btn-kawaii p-3 rounded-2xl bg-pastel-pinkDeep text-white shadow-sm" title="คัดลอกรหัส">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-pastel-textLight">ส่งรหัสนี้ให้แฟนของคุณกรอกเพื่อเชื่อมต่อหัวใจเข้าด้วยกัน</p>
+                        </div>
+
+                        <!-- Enter Partner Code Card -->
+                        <div class="glass-card rounded-3xl p-5">
+                            <h3 class="font-bold text-sm mb-2">มีรหัสของคนรักแล้วใช่ไหม?</h3>
+                            <form onsubmit="handleLinkCouple(event)" class="flex gap-2">
+                                <input type="text" id="partner-code-input" required placeholder="กรอกรหัส เช่น CUTE-2026" class="flex-1 px-4 py-3 rounded-2xl bg-white border-2 border-pastel-pink/60 focus:border-pastel-pinkDeep focus:outline-none text-sm uppercase font-mono">
+                                <button type="submit" class="btn-kawaii px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-purple-400 text-white font-bold text-sm shadow-md">
+                                    เชื่อมต่อ 💖
+                                </button>
+                            </form>
+                            ${otherDemo ? `
+                                <div class="mt-3 p-3 rounded-2xl bg-pastel-lavender/30 text-xs flex items-center justify-between">
+                                    <span>💡 ทดลองเชื่อมกับ <b>${otherDemo.displayName}</b>:</span>
+                                    <button type="button" onclick="document.getElementById('partner-code-input').value='${otherDemo.inviteCode}'" class="text-purple-700 font-bold underline">
+                                        ใช้รหัส ${otherDemo.inviteCode}
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Connected Couple View
+            const myPets = getUserPets(user.id);
+            const partnerPets = getUserPets(partner.id);
+            const fusionCount = db.petFusions.filter(f => f.coupleId === couple.id).length;
+
+            return `
+                <div class="space-y-4">
+                    <!-- Couple Header Card -->
+                    <div class="glass-card rounded-[2rem] p-6 text-center bg-gradient-to-tr from-pastel-pink/40 via-white to-pastel-lavender/40 relative overflow-hidden">
+                        <div class="text-xs font-bold text-pastel-pinkDeep mb-3">💖 คู่รักเชื่อมใจ With U 💖</div>
+                        
+                        <div class="flex items-center justify-center gap-4 my-2">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-3xl bg-white border-4 border-pastel-pink flex items-center justify-center text-3xl shadow-md mx-auto">
+                                    ${user.avatar}
+                                </div>
+                                <div class="text-xs font-bold mt-1.5">${user.displayName}</div>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-pastel-pinkDeep text-white flex items-center justify-center text-xl shadow-lg animate-pulse">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <span class="text-[11px] font-extrabold text-pastel-pinkDeep mt-1">Love ${couple.loveScore}</span>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-3xl bg-white border-4 border-pastel-blueDark flex items-center justify-center text-3xl shadow-md mx-auto">
+                                    ${partner.avatar}
+                                </div>
+                                <div class="text-xs font-bold mt-1.5">${partner.displayName}</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <button onclick="sendCoupleLove()" class="btn-kawaii py-3 rounded-2xl bg-gradient-to-r from-pastel-pinkDeep to-rose-400 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-heart-pulse"></i> ส่งหัวใจให้คนรัก (+10 Love)
+                            </button>
+                            <button onclick="navigate('fusion')" class="btn-kawaii py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-400 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ผสมสัตว์เลี้ยง (${fusionCount})
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Partner's Pets Preview -->
+                    <div class="glass-card rounded-3xl p-5">
+                        <h3 class="font-bold text-sm mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-paw text-pastel-pinkDeep"></i> สัตว์เลี้ยงของ ${partner.displayName}
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${partnerPets.map(pp => {
+                                const app = getPetAppearance(pp.id);
+                                return `
+                                    <div class="p-3 rounded-2xl bg-white/80 border border-pink-100 text-center">
+                                        ${renderPetSVG(app, 95, true)}
+                                        <div class="font-bold text-xs mt-1">${pp.name}</div>
+                                        <div class="text-[10px] text-pastel-textLight">Lv.${pp.level} • ความสุข ${pp.happiness}%</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Unlink Option -->
+                    <div class="text-center pt-2">
+                        <button onclick="confirmUnlinkCouple()" class="text-xs text-gray-400 hover:text-red-500 underline">
+                            ยกเลิกการเชื่อมต่อคู่รัก
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 12. PET FUSION PAGE (Special Couple Feature!)
+        function renderFusionView() {
+            const user = getCurrentUser();
+            const couple = getCoupleInfo(user.id);
+            const partner = getPartnerUser(user.id);
+
+            if (!couple || !partner) {
+                return `
+                    <div class="glass-card rounded-3xl p-8 text-center my-6">
+                        <div class="text-5xl mb-3">🔒</div>
+                        <h2 class="font-cute font-bold text-xl text-pastel-pinkDeep mb-2">ฟีเจอร์พิเศษสำหรับคู่รัก</h2>
+                        <p class="text-xs text-pastel-textLight mb-5">คุณต้องเชื่อมต่อบัญชีกับคนรักก่อน จึงจะสามารถนำสัตว์เลี้ยงของทั้งสองคนมาผสมเป็นตัวใหม่ได้!</p>
+                        <button onclick="navigate('couple')" class="btn-kawaii px-6 py-3 rounded-2xl bg-pastel-pinkDeep text-white font-bold text-sm">
+                            ไปหน้าเชื่อมต่อคู่รัก 💕
+                        </button>
+                    </div>
+                `;
+            }
+
+            const myPets = getUserPets(user.id).filter(p => !p.isFusion);
+            const partnerPets = getUserPets(partner.id).filter(p => !p.isFusion);
+
+            if (!fusionState.pet1Id && myPets.length > 0) fusionState.pet1Id = myPets[0].id;
+            if (!fusionState.pet2Id && partnerPets.length > 0) fusionState.pet2Id = partnerPets[0].id;
+
+            const pet1 = db.pets.find(p => p.id === fusionState.pet1Id);
+            const pet2 = db.pets.find(p => p.id === fusionState.pet2Id);
+            const app1 = pet1 ? getPetAppearance(pet1.id) : null;
+            const app2 = pet2 ? getPetAppearance(pet2.id) : null;
+
+            // Generate Predicted Child Appearance
+            const previewChildApp = (app1 && app2) ? generateHybridAppearance(app1, app2, true) : null;
+            const fusionHistory = db.petFusions.filter(f => f.coupleId === couple.id);
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="navigate('couple')" class="text-sm text-pastel-textLight hover:text-pastel-pinkDeep">
+                            <i class="fa-solid fa-arrow-left"></i> กลับ
+                        </button>
+                        <h2 class="font-cute font-bold text-xl text-purple-600">Pet Fusion • ผสมสัตว์เลี้ยง ✨</h2>
+                        <div class="w-8"></div>
+                    </div>
+
+                    <!-- Fusion Lab Stage -->
+                    <div class="glass-card rounded-[2rem] p-5 bg-gradient-to-b from-pastel-lavender/40 via-white to-pastel-pink/30">
+                        <div class="grid grid-cols-2 gap-3 items-center">
+                            <!-- Parent 1 (User) -->
+                            <div class="bg-white/80 p-3 rounded-2xl border-2 border-pastel-pink text-center">
+                                <div class="text-[10px] font-bold text-pastel-pinkDeep mb-1">สัตว์เลี้ยงของ ${user.displayName}</div>
+                                <select onchange="fusionState.pet1Id=this.value; navigate('fusion')" class="w-full text-xs font-bold p-1.5 rounded-xl bg-pink-50 border border-pink-200 mb-2">
+                                    ${myPets.map(p => `<option value="${p.id}" ${p.id === fusionState.pet1Id ? 'selected' : ''}>${p.name}</option>`).join('')}
+                                </select>
+                                ${app1 ? renderPetSVG(app1, 95, !fusionState.isAnimating) : ''}
+                            </div>
+
+                            <!-- Parent 2 (Partner) -->
+                            <div class="bg-white/80 p-3 rounded-2xl border-2 border-pastel-blueDark text-center">
+                                <div class="text-[10px] font-bold text-sky-600 mb-1">สัตว์เลี้ยงของ ${partner.displayName}</div>
+                                <select onchange="fusionState.pet2Id=this.value; navigate('fusion')" class="w-full text-xs font-bold p-1.5 rounded-xl bg-sky-50 border border-sky-200 mb-2">
+                                    ${partnerPets.map(p => `<option value="${p.id}" ${p.id === fusionState.pet2Id ? 'selected' : ''}>${p.name}</option>`).join('')}
+                                </select>
+                                ${app2 ? renderPetSVG(app2, 95, !fusionState.isAnimating) : ''}
+                            </div>
+                        </div>
+
+                        <!-- Fusion Preview Result -->
+                        ${previewChildApp ? `
+                            <div class="mt-4 pt-4 border-t-2 border-dashed border-pastel-pink text-center">
+                                <div class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                                    <i class="fa-solid fa-sparkles"></i> ตัวอย่างลูกน้อยที่จะถือกำเนิด
+                                </div>
+                                <div id="fusion-stage-svg" class="${fusionState.isAnimating ? 'fusion-anim' : ''}">
+                                    ${renderPetSVG(previewChildApp, 140, true)}
+                                </div>
+                                <input type="text" value="${fusionState.childName}" oninput="fusionState.childName=this.value" placeholder="ตั้งชื่อให้ลูกน้อยของสองเรา..." class="mt-2 w-full max-w-xs text-center font-cute font-bold text-sm px-4 py-2 rounded-2xl bg-white border-2 border-purple-300 focus:outline-none">
+                            </div>
+
+                            <!-- Dual Owner Confirmation Checkboxes -->
+                            <div class="mt-4 bg-white/90 p-3.5 rounded-2xl space-y-2 border border-purple-100">
+                                <div class="text-xs font-bold text-center text-pastel-text mb-1">การยืนยันจากเจ้าของทั้งสองคน</div>
+                                <label class="flex items-center justify-between p-2 rounded-xl bg-pink-50/70 cursor-pointer">
+                                    <span class="text-xs font-semibold">${user.avatar} ${user.displayName} ยืนยันการผสม</span>
+                                    <input type="checkbox" ${fusionState.user1Ready ? 'checked' : ''} onchange="fusionState.user1Ready=this.checked; navigate('fusion')" class="w-5 h-5 accent-pastel-pinkDeep rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2 rounded-xl bg-sky-50/70 cursor-pointer">
+                                    <span class="text-xs font-semibold">${partner.avatar} ${partner.displayName} ยืนยันการผสม</span>
+                                    <input type="checkbox" ${fusionState.user2Ready ? 'checked' : ''} onchange="fusionState.user2Ready=this.checked; navigate('fusion')" class="w-5 h-5 accent-sky-500 rounded">
+                                </label>
+                            </div>
+
+                            <button onclick="executePetFusion()" ${(!fusionState.user1Ready || !fusionState.user2Ready || fusionState.isAnimating) ? 'disabled' : ''} class="btn-kawaii mt-4 w-full py-4 rounded-2xl font-bold text-white shadow-lg transition ${(!fusionState.user1Ready || !fusionState.user2Ready) ? 'bg-gray-300 cursor-not-allowed' : 'bg-gradient-to-r from-pastel-pinkDeep via-purple-500 to-indigo-500'}">
+                                ${fusionState.isAnimating ? '✨ กำลังร่ายเวทมนตร์แห่งรัก... ✨' : '💖 เริ่มผสมสัตว์เลี้ยง (ฟรีครั้งแรก / 100 💎)'}
+                            </button>
+                        ` : `<p class="text-xs text-center text-red-500 mt-3">ทั้งสองคนต้องมีสัตว์เลี้ยงหลักอย่างน้อยคนละ 1 ตัว</p>`}
+                    </div>
+
+                    <!-- Fusion History -->
+                    ${fusionHistory.length > 0 ? `
+                        <div class="glass-card rounded-3xl p-4">
+                            <h3 class="font-bold text-sm mb-2">ประวัติการผสมสัตว์เลี้ยงของคู่รัก</h3>
+                            <div class="space-y-2">
+                                ${fusionHistory.map(fh => {
+                                    const child = db.pets.find(p => p.id === fh.childPetId);
+                                    const p1 = db.pets.find(p => p.id === fh.parent1PetId);
+                                    const p2 = db.pets.find(p => p.id === fh.parent2PetId);
+                                    return `
+                                        <div class="p-3 rounded-2xl bg-white/80 flex items-center justify-between text-xs">
+                                            <div>
+                                                <span class="font-bold text-pastel-pinkDeep">💖 ${child ? child.name : 'ลูกน้อย'}</span>
+                                                <div class="text-[10px] text-pastel-textLight">จาก ${p1 ? p1.name : ''} + ${p2 ? p2.name : ''}</div>
+                                            </div>
+                                            <span class="text-[10px] text-pastel-textLight">${new Date(fh.createdAt).toLocaleDateString('th-TH')}</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // 13. MISSIONS PAGE
+        function renderMissionsView() {
+            const user = getCurrentUser();
+            ensureUserMissions(user.id);
+            const myMissions = db.userMissions.filter(um => um.userId === user.id);
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="navigate('home')" class="text-sm text-pastel-textLight hover:text-pastel-pinkDeep">
+                            <i class="fa-solid fa-arrow-left"></i> กลับ
+                        </button>
+                        <h2 class="font-cute font-bold text-xl text-amber-600">ภารกิจสะสมเพชร 📜</h2>
+                        <div class="w-8"></div>
+                    </div>
+
+                    <div class="space-y-3">
+                        ${myMissions.map(um => {
+                            const m = MASTER_DATA.missions.find(x => x.id === um.missionId);
+                            if (!m) return '';
+                            const rewardItem = m.rewardItemId ? MASTER_DATA.items.find(i => i.id === m.rewardItemId) : null;
+                            const pct = Math.min(100, Math.round((um.progress / m.target) * 100));
+
+                            return `
+                                <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <h3 class="font-bold text-sm text-pastel-text">${m.title}</h3>
+                                            <span class="text-[10px] bg-sky-100 text-sky-700 font-bold px-2 py-0.5 rounded-full">
+                                                +${m.rewardDiamonds} 💎 ${rewardItem ? `+ ${rewardItem.icon}` : ''}
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-pastel-textLight mt-0.5">${m.desc}</p>
+                                        <div class="mt-2 flex items-center gap-2">
+                                            <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                                                <div class="h-full bg-amber-400 rounded-full" style="width: ${pct}%"></div>
+                                            </div>
+                                            <span class="text-[10px] font-bold text-pastel-textLight">${um.progress}/${m.target}</span>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        ${um.claimed ? `
+                                            <span class="px-3 py-2 rounded-2xl bg-gray-100 text-gray-400 text-xs font-bold">รับแล้ว ✓</span>
+                                        ` : um.completed ? `
+                                            <button onclick="claimMissionReward('${um.id}')" class="btn-kawaii px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-white text-xs font-bold shadow-md animate-bounce">
+                                                รับรางวัล!
+                                            </button>
+                                        ` : `
+                                            <span class="px-3 py-2 rounded-2xl bg-pastel-creamDark text-pastel-textLight text-xs font-semibold">กำลังทำ</span>
+                                        `}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 14. PROFILE & SETTINGS PAGE
+        function renderProfileView() {
+            const user = getCurrentUser();
+            const pets = getUserPets(user.id);
+            const wallet = getUserWallet(user.id);
+
+            return `
+                <div class="space-y-4">
+                    <h2 class="font-cute font-bold text-2xl text-pastel-pinkDeep text-center">โปรไฟล์และการตั้งค่า 👤</h2>
+
+                    <div class="glass-card rounded-3xl p-6">
+                        <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+                            <div class="text-center">
+                                <label class="block text-xs font-bold mb-2">เปลี่ยนรูปโปรไฟล์</label>
+                                <div class="flex justify-center gap-2 flex-wrap">
+                                    ${['🐰', '🐱', '🐻', '🦊', '🐼', '🐨', '🦄', '🐥'].map(av => `
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="edit_avatar" value="${av}" class="peer hidden" ${user.avatar === av ? 'checked' : ''}>
+                                            <div class="w-11 h-11 rounded-2xl bg-pastel-creamDark peer-checked:bg-pastel-pink peer-checked:ring-2 peer-checked:ring-pastel-pinkDeep flex items-center justify-center text-2xl transition">
+                                                ${av}
+                                            </div>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">ชื่อที่แสดง</label>
+                                <input type="text" id="edit-name" required value="${user.displayName}" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 text-sm font-semibold">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">คำแนะนำตัว (Bio)</label>
+                                <input type="text" id="edit-bio" value="${user.bio || ''}" placeholder="เขียนข้อความน่ารักๆ..." class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-pink/50 text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+                                <div class="bg-pink-50 p-2.5 rounded-2xl">
+                                    <div class="text-base font-extrabold text-pastel-pinkDeep">${pets.length}</div>
+                                    <div class="text-[10px] text-pastel-textLight">สัตว์เลี้ยง</div>
+                                </div>
+                                <div class="bg-sky-50 p-2.5 rounded-2xl">
+                                    <div class="text-base font-extrabold text-sky-600">${wallet.balance}</div>
+                                    <div class="text-[10px] text-pastel-textLight">เพชรคงเหลือ</div>
+                                </div>
+                                <div class="bg-purple-50 p-2.5 rounded-2xl">
+                                    <div class="text-xs font-mono font-extrabold text-purple-600 mt-1">${user.inviteCode}</div>
+                                    <div class="text-[10px] text-pastel-textLight">รหัสเชิญ</div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-kawaii w-full py-3 rounded-2xl bg-pastel-pinkDeep text-white font-bold text-sm shadow-md">
+                                บันทึกการแก้ไขโปรไฟล์ 💾
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- App Settings & Reset Demo -->
+                    <div class="glass-card rounded-3xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold">เสียงประกอบสุดคิวท์</span>
+                            <button onclick="toggleSound(); navigate('profile')" class="px-4 py-1.5 rounded-full text-xs font-bold ${db.soundEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600'}">
+                                ${db.soundEnabled ? 'เปิดอยู่ 🔊' : 'ปิดอยู่ 🔇'}
+                            </button>
+                        </div>
+                        <hr class="border-pastel-pink/30">
+                        <div class="flex gap-2">
+                            <button onclick="handleLogout()" class="btn-kawaii flex-1 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs">
+                                <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
+                            </button>
+                            <button onclick="confirmResetApp()" class="btn-kawaii px-4 py-3 rounded-2xl bg-red-50 hover:bg-red-100 text-red-500 font-bold text-xs">
+                                รีเซ็ตข้อมูลเริ่มต้น
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 8. INTERACTIVE CONTROLLERS & EVENT HANDLERS
+         * ============================================================================
+         */
+
+        // Auth Handlers
+        function quickDemoLogin(userId) {
+            db.currentUserId = userId;
+            saveDB();
+            playCuteSound('heart');
+            const u = getCurrentUser();
+            showToast(`ยินดีต้อนรับ ${u.displayName}! 🌸`);
+            navigate('home');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-pass').value;
+            const avatar = document.querySelector('input[name="avatar"]:checked')?.value || '🐰';
+
+            if (db.users.find(u => u.email === email)) {
+                showToast('อีเมลนี้ถูกใช้งานแล้ว กรุณาใช้อีเมลอื่น', 'error');
+                return;
+            }
+
+            const newUserId = 'usr_' + Date.now();
+            const randomCode = 'LOVE-' + Math.floor(1000 + Math.random() * 9000);
+
+            db.users.push({
+                id: newUserId,
+                email,
+                password,
+                displayName: name,
+                avatar,
+                bio: 'สวัสดีโลกใบเล็ก With U 💕',
+                inviteCode: randomCode,
+                createdAt: new Date().toISOString()
+            });
+
+            processDiamondTransaction(newUserId, 300, 'earn', 'โบนัสต้อนรับสมาชิกใหม่ With U');
+            ensureUserMissions(newUserId);
+            db.currentUserId = newUserId;
+            saveDB();
+
+            playCuteSound('levelup');
+            showToast('สมัครสมาชิกสำเร็จ! รับฟรี 300 💎 มาสร้างสัตว์เลี้ยงกันเลย!');
+            navigate('create-pet');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-pass').value;
+
+            const user = db.users.find(u => u.email === email && u.password === password);
+            if (!user) {
+                showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'error');
+                return;
+            }
+
+            db.currentUserId = user.id;
+            saveDB();
+            playCuteSound('heart');
+            showToast(`ยินดีต้อนรับกลับคุณ ${user.displayName} 💖`);
+            navigate('home');
+        }
+
+        function handleLogout() {
+            db.currentUserId = null;
+            activePetId = null;
+            saveDB();
+            showToast('ออกจากระบบเรียบร้อยแล้ว แล้วพบกันใหม่นะ!');
+            navigate('welcome');
+        }
+
+        function handleUpdateProfile(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            user.displayName = document.getElementById('edit-name').value.trim();
+            user.bio = document.getElementById('edit-bio').value.trim();
+            user.avatar = document.querySelector('input[name="edit_avatar"]:checked')?.value || user.avatar;
+            saveDB();
+            playCuteSound('pop');
+            showToast('บันทึกโปรไฟล์เรียบร้อยแล้ว! ✨');
+            navigate('profile');
+        }
+
+        // Pet Creation Handlers
+        function updateCreationDraft(key, val) {
+            creationDraft[key] = val;
+            playCuteSound('pop');
+            navigate('create-pet');
+        }
+
+        function submitCreatePet() {
+            const user = getCurrentUser();
+            const nameInput = document.getElementById('new-pet-name');
+            const petName = (nameInput ? nameInput.value : creationDraft.name).trim();
+
+            if (!petName) {
+                showToast('กรุณาตั้งชื่อให้น้องก่อนนะ 🐾', 'error');
+                return;
+            }
+
+            const newPetId = 'pet_' + Date.now();
+            db.pets.push({
+                id: newPetId,
+                ownerId: user.id,
+                secondaryOwnerId: null,
+                speciesId: creationDraft.speciesId,
+                name: petName,
+                level: 1,
+                exp: 0,
+                happiness: 80,
+                hunger: 80,
+                energy: 100,
+                isFusion: false,
+                parent1Id: null,
+                parent2Id: null,
+                createdAt: new Date().toISOString()
+            });
+
+            db.petAppearances.push({
+                id: 'app_' + Date.now(),
+                petId: newPetId,
+                shape: creationDraft.shape,
+                bodyColor: creationDraft.bodyColor,
+                eyeStyle: creationDraft.eyeStyle,
+                eyeColor: creationDraft.eyeColor,
+                earStyle: creationDraft.earStyle,
+                tailStyle: creationDraft.tailStyle,
+                pattern: creationDraft.pattern,
+                equippedHat: null,
+                equippedClothes: null,
+                equippedAccessory: null,
+                equippedDecor: null
+            });
+
+            db.petActivities.unshift({
+                id: 'act_' + Date.now(),
+                petId: newPetId,
+                userId: user.id,
+                actionType: 'birth',
+                note: `ต้อนรับสมาชิกใหม่ "${petName}" สู่ครอบครัว!`,
+                createdAt: new Date().toISOString()
+            });
+
+            activePetId = newPetId;
+            creationDraft.name = '';
+            saveDB();
+            playCuteSound('levelup');
+            showToast(`เย้! น้อง ${petName} ถือกำเนิดแล้ว! 🎉`);
+            navigate('mypet');
+        }
+
+        // Pet Care & Interaction Handlers
+        function petTapInteraction(event, petId) {
+            const pet = db.pets.find(p => p.id === petId);
+            if (!pet) return;
+            playCuteSound('heart');
+            spawnParticles('💖', event.clientX, event.clientY, 5);
+            pet.happiness = Math.min(100, pet.happiness + 2);
+            saveDB();
+        }
+
+        function carePet(event, petId, action) {
+            const user = getCurrentUser();
+            const pet = db.pets.find(p => p.id === petId);
+            if (!pet) return;
+
+            let expGain = 15;
+            let note = '';
+            let emoji = '💖';
+            let diamondReward = 5;
+
+            if (action === 'feed') {
+                if (pet.hunger >= 100) {
+                    showToast(`${pet.name} อิ่มแปล้แล้ว ลองพาน้องไปเล่นดูสิ! 🍙`, 'error');
+                    return;
+                }
+                pet.hunger = Math.min(100, pet.hunger + 25);
+                pet.happiness = Math.min(100, pet.happiness + 5);
+                note = 'ให้อาหารแสนอร่อย';
+                emoji = '🍓';
+                updateMissionProgress(user.id, 'feed', 1);
+            } else if (action === 'play') {
+                if (pet.energy < 15) {
+                    showToast(`${pet.name} ง่วงนอนแล้ว ให้น้องพักผ่อนก่อนนะ 💤`, 'error');
+                    return;
+                }
+                pet.happiness = Math.min(100, pet.happiness + 25);
+                pet.energy = Math.max(0, pet.energy - 15);
+                pet.hunger = Math.max(0, pet.hunger - 10);
+                expGain = 20;
+                note = 'เล่นของเล่นด้วยกันอย่างสนุกสนาน';
+                emoji = '🧶';
+                updateMissionProgress(user.id, 'play', 1);
+            } else if (action === 'bath') {
+                pet.happiness = Math.min(100, pet.happiness + 20);
+                pet.energy = Math.max(0, pet.energy - 5);
+                note = 'อาบน้ำฟองสบู่ตัวหอมฟุ้ง';
+                emoji = '🫧';
+                updateMissionProgress(user.id, 'bath', 1);
+            } else if (action === 'sleep') {
+                pet.energy = Math.min(100, pet.energy + 40);
+                expGain = 10;
+                diamondReward = 0;
+                note = 'กล่อมนอนหลับฝันดี';
+                emoji = '💤';
+            }
+
+            // EXP & Level Up Logic
+            pet.exp += expGain;
+            if (pet.exp >= 100) {
+                pet.level += 1;
+                pet.exp -= 100;
+                playCuteSound('levelup');
+                showToast(`🎉 ยินดีด้วย! ${pet.name} เลื่อนเป็น Level ${pet.level} แล้ว! (+20 💎)`);
+                processDiamondTransaction(user.id, 20, 'earn', `${pet.name} เลื่อนระดับเป็น Lv.${pet.level}`);
+            } else {
+                playCuteSound('heart');
+            }
+
+            if (diamondReward > 0) {
+                processDiamondTransaction(user.id, diamondReward, 'earn', `ดูแล ${pet.name} (${note})`);
+            }
+
+            db.petActivities.unshift({
+                id: 'act_' + Date.now(),
+                petId: pet.id,
+                userId: user.id,
+                actionType: action,
+                note,
+                createdAt: new Date().toISOString()
+            });
+
+            if (event) spawnParticles(emoji, event.clientX, event.clientY, 6);
+            saveDB();
+            navigate(currentRoute);
+        }
+
+        // Shop, Inventory & Customization Handlers
+        function buyShopItem(itemId) {
+            const user = getCurrentUser();
+            const item = MASTER_DATA.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const success = processDiamondTransaction(user.id, item.price, 'spend', `ซื้อไอเทม "${item.name}"`);
+            if (!success) return;
+
+            const existing = db.userInventory.find(i => i.userId === user.id && i.itemId === itemId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                db.userInventory.push({
+                    id: 'inv_' + Date.now(),
+                    userId: user.id,
+                    itemId: item.id,
+                    quantity: 1,
+                    acquiredAt: new Date().toISOString()
+                });
+            }
+
+            updateMissionProgress(user.id, 'shop', 1);
+            playCuteSound('coin');
+            showToast(`ซื้อ "${item.name}" สำเร็จ! นำไปแต่งตัวให้น้องได้เลย 🎀`);
+            saveDB();
+            navigate('shop');
+        }
+
+        function toggleEquipItem(petId, itemId) {
+            const app = getPetAppearance(petId);
+            const item = MASTER_DATA.items.find(i => i.id === itemId);
+            if (!app || !item) return;
+
+            if (item.category === 'hat') app.equippedHat = app.equippedHat === itemId ? null : itemId;
+            else if (item.category === 'clothes') app.equippedClothes = app.equippedClothes === itemId ? null : itemId;
+            else if (item.category === 'accessory') app.equippedAccessory = app.equippedAccessory === itemId ? null : itemId;
+            else if (item.category === 'decor' || item.category === 'special') app.equippedDecor = app.equippedDecor === itemId ? null : itemId;
+
+            playCuteSound('pop');
+            saveDB();
+            navigate('customize');
+        }
+
+        function unequipAll(petId) {
+            const app = getPetAppearance(petId);
+            if (!app) return;
+            app.equippedHat = null;
+            app.equippedClothes = null;
+            app.equippedAccessory = null;
+            app.equippedDecor = null;
+            playCuteSound('pop');
+            saveDB();
+            navigate('customize');
+        }
+
+        function usePotionItem() {
+            const user = getCurrentUser();
+            const inv = db.userInventory.find(i => i.userId === user.id && i.itemId === 'item_potion' && i.quantity > 0);
+            const pets = getUserPets(user.id);
+            const pet = pets.find(p => p.id === activePetId) || pets[0];
+            if (!inv || !pet) return;
+
+            inv.quantity -= 1;
+            pet.exp += 50;
+            if (pet.exp >= 100) {
+                pet.level += 1;
+                pet.exp -= 100;
+            }
+            playCuteSound('levelup');
+            showToast(`ใช้ยาเร่งโตกับ ${pet.name}! EXP +50 ✨`);
+            saveDB();
+            navigate('inventory');
+        }
+
+        // Wallet & Missions Handlers
+        function claimDailyDiamonds() {
+            const user = getCurrentUser();
+            processDiamondTransaction(user.id, 50, 'earn', 'รับกล่องของขวัญเพชรรายวัน');
+            playCuteSound('coin');
+            showToast('ได้รับเพชรฟรี +50 💎!', 'diamond');
+            navigate('wallet');
+        }
+
+        function claimMissionReward(userMissionId) {
+            const user = getCurrentUser();
+            const um = db.userMissions.find(x => x.id === userMissionId);
+            if (!um || !um.completed || um.claimed) return;
+
+            const mDef = MASTER_DATA.missions.find(m => m.id === um.missionId);
+            if (!mDef) return;
+
+            um.claimed = true;
+            processDiamondTransaction(user.id, mDef.rewardDiamonds, 'earn', `รางวัลภารกิจ: ${mDef.title}`);
+
+            if (mDef.rewardItemId) {
+                const existing = db.userInventory.find(i => i.userId === user.id && i.itemId === mDef.rewardItemId);
+                if (existing) existing.quantity += 1;
+                else db.userInventory.push({ id: 'inv_' + Date.now(), userId: user.id, itemId: mDef.rewardItemId, quantity: 1, acquiredAt: new Date().toISOString() });
+            }
+
+            playCuteSound('levelup');
+            showToast(`รับรางวัลภารกิจ +${mDef.rewardDiamonds} 💎 สำเร็จ!`, 'diamond');
+            saveDB();
+            navigate('missions');
+        }
+
+        // Couple Mode Handlers
+        function copyInviteCode(code) {
+            const temp = document.createElement('input');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+            playCuteSound('pop');
+            showToast(`คัดลอกรหัส ${code} แล้ว! ส่งให้คนรักได้เลย 💕`);
+        }
+
+        function handleLinkCouple(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const code = document.getElementById('partner-code-input').value.trim().toUpperCase();
+
+            if (code === user.inviteCode) {
+                showToast('ไม่สามารถใช้รหัสของตัวเองได้นะ 😅', 'error');
+                return;
+            }
+
+            const partner = db.users.find(u => u.inviteCode === code);
+            if (!partner) {
+                showToast('ไม่พบรหัสเชิญนี้ กรุณาตรวจสอบอีกครั้ง', 'error');
+                return;
+            }
+
+            if (getCoupleInfo(partner.id)) {
+                showToast('ผู้ใช้นี้มีคู่รักเชื่อมต่ออยู่แล้ว', 'error');
+                return;
+            }
+
+            db.couples.push({
+                id: 'cpl_' + Date.now(),
+                user1Id: user.id,
+                user2Id: partner.id,
+                status: 'active',
+                loveScore: 100,
+                anniversaryDate: new Date().toISOString(),
+                createdAt: new Date().toISOString()
+            });
+
+            addNotification(partner.id, 'เชื่อมต่อคู่รักสำเร็จ! 💖', `${user.displayName} ได้เชื่อมต่อบัญชีเป็นคู่รักกับคุณแล้ว!`);
+            playCuteSound('levelup');
+            showToast(`เย้! เชื่อมต่อบัญชีกับ ${partner.displayName} สำเร็จแล้ว! 💕`);
+            saveDB();
+            navigate('couple');
+        }
+
+        function sendCoupleLove() {
+            const user = getCurrentUser();
+            const couple = getCoupleInfo(user.id);
+            const partner = getPartnerUser(user.id);
+            if (!couple || !partner) return;
+
+            couple.loveScore += 10;
+            updateMissionProgress(user.id, 'couple', 1);
+            addNotification(partner.id, 'ได้รับความรักจากคนพิเศษ 💌', `${user.displayName} ส่งหัวใจดวงโตให้คุณ! (+10 Love Score)`);
+            playCuteSound('heart');
+            showToast(`ส่งหัวใจให้ ${partner.displayName} แล้ว! Love Score +10 💖`);
+            saveDB();
+            navigate('couple');
+        }
+
+        function confirmUnlinkCouple() {
+            showModal(`
+                <div class="text-center">
+                    <div class="text-4xl mb-2">💔</div>
+                    <h3 class="font-bold text-base mb-1">ยกเลิกการเชื่อมต่อคู่รัก?</h3>
+                    <p class="text-xs text-pastel-textLight mb-4">คุณสามารถกลับมาเชื่อมต่อใหม่ได้ตลอดเวลา</p>
+                    <div class="flex gap-2">
+                        <button onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-gray-100 text-xs font-bold">ยกเลิก</button>
+                        <button onclick="unlinkCouple()" class="flex-1 py-2.5 rounded-2xl bg-red-500 text-white text-xs font-bold">ยืนยัน</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function unlinkCouple() {
+            const user = getCurrentUser();
+            const couple = getCoupleInfo(user.id);
+            if (couple) couple.status = 'ended';
+            closeModal();
+            saveDB();
+            showToast('ยกเลิกการเชื่อมต่อคู่รักแล้ว');
+            navigate('couple');
+        }
+
+        // Pet Fusion Engine (Combines genetics of Parent 1 & Parent 2)
+        function generateHybridAppearance(app1, app2, isPreview = false) {
+            // Blend colors by averaging RGB hex
+            const blendHex = (hex1, hex2) => {
+                const c1 = parseInt(hex1.slice(1), 16);
+                const c2 = parseInt(hex2.slice(1), 16);
+                const r = Math.round(((c1 >> 16) + (c2 >> 16)) / 2);
+                const g = Math.round((((c1 >> 8) & 0xff) + ((c2 >> 8) & 0xff)) / 2);
+                const b = Math.round(((c1 & 0xff) + (c2 & 0xff)) / 2);
+                return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+            };
+
+            return {
+                shape: isPreview ? app1.shape : (Math.random() > 0.5 ? app1.shape : app2.shape),
+                bodyColor: blendHex(app1.bodyColor, app2.bodyColor),
+                eyeStyle: app1.eyeStyle,
+                eyeColor: app2.eyeColor,
+                earStyle: app1.earStyle,
+                tailStyle: app2.tailStyle,
+                pattern: 'heart', // Special heart mark for love fusion babies!
+                equippedHat: null,
+                equippedClothes: null,
+                equippedAccessory: null,
+                equippedDecor: null
+            };
+        }
+
+        function executePetFusion() {
+            const user = getCurrentUser();
+            const couple = getCoupleInfo(user.id);
+            const partner = getPartnerUser(user.id);
+            if (!couple || !partner) return;
+
+            const pet1 = db.pets.find(p => p.id === fusionState.pet1Id);
+            const pet2 = db.pets.find(p => p.id === fusionState.pet2Id);
+            const app1 = getPetAppearance(pet1.id);
+            const app2 = getPetAppearance(pet2.id);
+
+            const existingFusions = db.petFusions.filter(f => f.coupleId === couple.id).length;
+            if (existingFusions > 0) {
+                const paid = processDiamondTransaction(user.id, 100, 'spend', 'ค่าธรรมเนียมผสมสัตว์เลี้ยงแห่งรัก');
+                if (!paid) return;
+            }
+
+            fusionState.isAnimating = true;
+            playCuteSound('levelup');
+            navigate('fusion');
+
+            setTimeout(() => {
+                const childName = fusionState.childName.trim() || `เบบี้${pet1.name.slice(0, 3)}${pet2.name.slice(0, 3)}`;
+                const childId = 'pet_fus_' + Date.now();
+                const hybridApp = generateHybridAppearance(app1, app2, false);
+
+                db.pets.push({
+                    id: childId,
+                    ownerId: user.id,
+                    secondaryOwnerId: partner.id, // Shared ownership between couple!
+                    speciesId: pet1.speciesId,
+                    name: childName,
+                    level: 1,
+                    exp: 0,
+                    happiness: 100,
+                    hunger: 100,
+                    energy: 100,
+                    isFusion: true,
+                    parent1Id: pet1.id,
+                    parent2Id: pet2.id,
+                    createdAt: new Date().toISOString()
+                });
+
+                db.petAppearances.push({
+                    id: 'app_' + Date.now(),
+                    petId: childId,
+                    ...hybridApp
+                });
+
+                db.petFusions.push({
+                    id: 'fus_' + Date.now(),
+                    coupleId: couple.id,
+                    parent1PetId: pet1.id,
+                    parent2PetId: pet2.id,
+                    childPetId: childId,
+                    user1Confirmed: true,
+                    user2Confirmed: true,
+                    createdAt: new Date().toISOString()
+                });
+
+                updateMissionProgress(user.id, 'fusion', 1);
+                addNotification(partner.id, 'ปาฏิหาริย์แห่งรัก! 🐣', `ลูกน้อย "${childName}" เกิดจากการผสมระหว่าง ${pet1.name} และ ${pet2.name} แล้ว!`);
+
+                fusionState.isAnimating = false;
+                fusionState.user1Ready = false;
+                fusionState.user2Ready = false;
+                fusionState.childName = '';
+                activePetId = childId;
+
+                saveDB();
+                showToast(`✨ ยินดีด้วย! น้อง "${childName}" ถือกำเนิดขึ้นแล้ว! 💖`);
+                navigate('mypet');
+            }, 2400);
+        }
+
+        // Notifications Modal
+        function openNotifications() {
+            const user = getCurrentUser();
+            const notifs = db.notifications.filter(n => n.userId === user.id);
+            notifs.forEach(n => n.read = true);
+            saveDB();
+
+            showModal(`
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-cute font-bold text-lg text-pastel-pinkDeep">การแจ้งเตือน 🔔</h3>
+                        <button onclick="closeModal()" class="w-7 h-7 rounded-full bg-gray-100 text-gray-500 text-xs">✕</button>
+                    </div>
+                    <div class="space-y-2 max-h-64 overflow-y-auto">
+                        ${notifs.length === 0 ? `<p class="text-xs text-center text-pastel-textLight py-4">ไม่มีการแจ้งเตือนใหม่</p>` : notifs.map(n => `
+                            <div class="p-3 rounded-2xl bg-pastel-creamDark/70 border border-pastel-pink/30">
+                                <div class="text-xs font-bold text-pastel-text">${n.title}</div>
+                                <div class="text-[11px] text-pastel-textLight mt-0.5">${n.message}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `);
+        }
+
+        function confirmResetApp() {
+            showModal(`
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🔄</div>
+                    <h3 class="font-bold text-base mb-1">รีเซ็ตข้อมูลทั้งหมด?</h3>
+                    <p class="text-xs text-pastel-textLight mb-4">ข้อมูลทั้งหมดจะกลับไปเป็นค่าเริ่มต้นของระบบ Demo</p>
+                    <div class="flex gap-2">
+                        <button onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-gray-100 text-xs font-bold">ยกเลิก</button>
+                        <button onclick="localStorage.removeItem('${DB_KEY}'); location.reload();" class="flex-1 py-2.5 rounded-2xl bg-red-500 text-white text-xs font-bold">รีเซ็ตเลย</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Initialize App on Load
+        window.onload = function() {
+            loadDB();
+            if (db.currentUserId && getCurrentUser()) {
+                navigate('home');
+            } else {
+                navigate('welcome');
+            }
+        };
+    </script>
+</body>
+</html>
